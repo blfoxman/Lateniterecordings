@@ -15,6 +15,9 @@ for (const it of items) {
   out.push({ n: m[1].padStart(3, '0'), guest: (m[2] || '').trim(), date: new Date(tag(it, 'pubDate')).toISOString().slice(0, 10), dur: tag(it, 'itunes:duration'), mp3: mp3.replace(/&amp;/g, '&') });
 }
 if (!out.length) { console.log('Feed empty or unreadable, keeping mixes.json'); process.exit(0); }
+const old = fs.existsSync(FILE) ? JSON.parse(fs.readFileSync(FILE, 'utf8')) : [];
+const have = new Set(out.map(o => o.n));
+old.filter(o => !have.has(o.n)).forEach(o => out.push(o));
 out.sort((a, b) => +b.n - +a.n);
 fs.writeFileSync(FILE, '[\n' + out.map(o => JSON.stringify(o)).join(',\n') + '\n]\n');
 console.log(`${out.length} sessions`);
