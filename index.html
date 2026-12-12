@@ -194,16 +194,26 @@ button.cv{border:0;padding:0;cursor:pointer;font:inherit;color:inherit;text-alig
 .rdet .facts div{display:flex;justify-content:space-between;padding:12px 0;border-bottom:1px solid var(--line);font-size:15px}
 @media(max-width:600px){.rdet{grid-template-columns:minmax(0,1fr)}.rdet>img{max-width:260px}.cv .dt{font-size:10px;left:5px;top:5px;padding:2px 5px}}
 
-/* one view at a time: home, releases, artists, submit */
-body[data-view=home] #releases,body[data-view=home] #artists,body[data-view=home] #demo{display:none}
-body:not([data-view=home]) .hero,body:not([data-view=home]) .marq,body:not([data-view=home]) .now,body:not([data-view=home]) #contact{display:none}
-body[data-view=releases] #artists,body[data-view=releases] #demo{display:none}
-body[data-view=artists] #releases,body[data-view=artists] #demo{display:none}
-body[data-view=demo] #releases,body[data-view=demo] #artists{display:none}
-body:not([data-view=home]) main>section:not(.hero){padding-top:calc(env(safe-area-inset-top,0px) + 130px)!important;min-height:80vh}
-body:not([data-view=home]) #demo{border-top:0}
-nav ul a.cur{opacity:1;text-decoration:underline;text-underline-offset:6px}
 [hidden]{display:none!important}
+
+.acc-sec,.acc-sec .head{scroll-margin-top:90px}
+/* accordions: Upcoming, Releases, Artists, Submit open in place */
+.acc-sec{padding-block:0!important;border-top:1px solid var(--line)}
+.acc-sec .head{margin:0!important;padding-block:clamp(26px,3.5vw,44px);cursor:pointer;position:relative;user-select:none}
+.acc-sec .head h2{font-size:clamp(40px,6vw,96px)!important;transition:opacity .2s}
+.acc-sec .head:hover h2{opacity:.75}
+.acc-sec .head::after{content:'+';position:absolute;right:0;top:50%;transform:translateY(-50%);font:300 clamp(36px,4vw,64px)/1 Inter,sans-serif;transition:transform .3s}
+.acc-sec .head.open::after{transform:translateY(-50%) rotate(45deg)}
+.acc-sec .head p{padding-right:64px}
+.acc-b:not(.show){display:none!important}
+.acc-b.show{animation:accin .45s cubic-bezier(.2,.7,.2,1)}
+.acc-b.last{margin-bottom:clamp(40px,6vw,80px)}
+@keyframes accin{from{opacity:0;transform:translateY(-10px)}to{opacity:1;transform:none}}
+#demo.acc-sec{display:block}
+#demo .dhead{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:32px;align-items:end}
+#demo .dbody{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(32px,6vw,96px)}
+@media(max-width:900px){#demo .dhead,#demo .dbody{grid-template-columns:minmax(0,1fr)}}
+@media(prefers-reduced-motion:reduce){.acc-b.show{animation:none}}
 </style>
 
 <nav class="pad">
@@ -255,8 +265,9 @@ nav ul a.cur{opacity:1;text-decoration:underline;text-underline-offset:6px}
   <div class="artists" id="art"></div>
 </div></section>
 
-<section id="demo" class="pad demo"><div>
-    <h2 class="disp">SUBMIT<br>YOUR<br>MUSIC</h2>
+<section id="demo" class="pad demo"><div class="wrap">
+  <div class="head dhead"><h2 class="disp">SUBMIT<br>YOUR MUSIC</h2><p style="color:var(--mute);margin:0;max-width:30em">Unreleased melodic house, techno, deep and progressive. Send us your best.</p></div>
+  <div class="dbody"><div>
     <div class="rules">
       <div><b>01</b><span>Private SoundCloud, Dropbox or Drive link. No attachments.</span></div>
       <div><b>02</b><span>Unreleased, original, mastered or close to it.</span></div>
@@ -277,6 +288,7 @@ nav ul a.cur{opacity:1;text-decoration:underline;text-underline-offset:6px}
     <div id="dmsg" class="full" hidden></div>
     <div class="full"><button class="btn" type="submit" id="dsub">Send demo</button></div>
   </form>
+  </div></div>
 </section>
 
 <section id="contact" class="pad cta"><div class="wrap">
@@ -427,11 +439,19 @@ function frame(ts){const t=ts/1000;
  if(!still)requestAnimationFrame(frame)}
 still?frame(0):requestAnimationFrame(frame);
 
-/* simple views: #releases, #artists, #demo; anything else is home */
-const VIEWS=['releases','artists','demo'];
-const route=()=>{const v=location.hash.slice(1);const view=VIEWS.includes(v)?v:'home';document.body.dataset.view=view;
- document.querySelectorAll('nav ul a').forEach(a=>a.classList.toggle('cur',a.getAttribute('href')==='#'+view));
- window.scrollTo(0,0);if(view!=='home'){try{renderArch();drawArtists(openA)}catch(_){}}};
-addEventListener('hashchange',route);route();
+
+
+/* accordions */
+const accs={};
+const mkAcc=(key,head,bodies)=>{bodies[bodies.length-1].classList.add('last');head.setAttribute('role','button');head.tabIndex=0;head.setAttribute('aria-expanded','false');bodies.forEach(b=>b.classList.add('acc-b'));
+ const set=o=>{head.classList.toggle('open',o);head.setAttribute('aria-expanded',o);bodies.forEach(b=>b.classList.toggle('show',o));if(o){try{renderArch();drawArtists(openA)}catch(_){}}};
+ const tog=()=>set(!head.classList.contains('open'));head.addEventListener('click',tog);head.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();tog()}});accs[key]=set};
+{const rs=document.getElementById('releases');rs.classList.add('acc-sec');const w=rs.querySelector('.wrap');const heads=[...w.children].filter(e=>e.classList.contains('head'));heads.forEach(h=>h.style.marginTop='');
+ const kids=[...w.children];const i2=kids.indexOf(heads[1]);mkAcc('upcoming',heads[0],kids.slice(1,i2));mkAcc('releases',heads[1],kids.slice(i2+1));
+ heads[1].style.borderTop='1px solid var(--line)';
+ const as=document.getElementById('artists');as.classList.add('acc-sec');as.style.paddingTop='';const aw=as.querySelector('.wrap');mkAcc('artists',aw.querySelector('.head'),[...aw.children].slice(1));
+ const ds=document.getElementById('demo');ds.classList.add('acc-sec');mkAcc('demo',ds.querySelector('.dhead'),[ds.querySelector('.dbody')]);}
+document.querySelectorAll('nav ul a,a[href="#demo"],a[href="#releases"]').forEach(a=>a.addEventListener('click',e=>{const k=a.getAttribute('href').slice(1);const map={releases:'releases',artists:'artists',demo:'demo'};if(!map[k])return;e.preventDefault();accs[map[k]](true);
+ const el=k==='releases'?document.getElementById('releases').querySelectorAll('.head')[1]:document.getElementById(k);el.scrollIntoView({behavior:'smooth',block:'start'})}));
 }
 </script>
