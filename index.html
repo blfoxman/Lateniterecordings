@@ -271,11 +271,12 @@ moreB.addEventListener('click',()=>{showAll=true;renderArch()});
 /* artists: derived from the catalogue */
 const EXTRA={'Sam Hendrix':{SoundCloud:'https://soundcloud.com/samhendrixmusic',Instagram:'https://instagram.com/samhendrixmusic'},'Andrew Cosma':{Beatport:BP+'/artist/andrew-cosma/978476'},'Hoffmen':{Beatport:BP+'/artist/hoffmen/957369',SoundCloud:'https://soundcloud.com/hoffdiary'}};
 let artists=[];
+const slug=n=>n.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,''); /* press photo: artists/<slug>.jpg */
 const buildArtists=()=>{const m=new Map();REL.forEach(r=>r.artists.forEach(a=>{if(!m.has(a))m.set(a,[]);m.get(a).push(r)}));artists=[...m].sort((a,b)=>b[1].length-a[1].length)};
 const linksFor=n=>({Proton:PR+'/search?q='+enc(n),Beatport:BP+'/search?q='+enc(n),Spotify:'https://open.spotify.com/search/'+enc(n),YouTube:'https://www.youtube.com/results?search_query='+enc(n),...(EXTRA[n]||{})});
 const artEl=document.getElementById('art');
 const drawArtists=(open)=>{let h='';const cols=innerWidth<=600?2:innerWidth<=900?3:4;
- artists.forEach(([n,rs],i)=>{h+=`<button class="artist" type="button" data-i="${i}" aria-expanded="${open===i}"><div class="pic"><img alt="" src="${cover(rs[0])}" onerror="this.remove()"></div><div class="nm"><div><h3>${esc(n)}</h3><div class="gn">${rs.length} release${rs.length>1?'s':''}</div></div><span class="plus">+</span></div></button>`;
+ artists.forEach(([n,rs],i)=>{h+=`<button class="artist" type="button" data-i="${i}" aria-expanded="${open===i}"><div class="pic"><img alt="" src="artists/${slug(n)}.jpg" data-fb="${cover(rs[0])}" onerror="if(this.dataset.fb){this.src=this.dataset.fb;this.dataset.fb=''}else this.remove()"></div><div class="nm"><div><h3>${esc(n)}</h3><div class="gn">${rs.length} release${rs.length>1?'s':''}</div></div><span class="plus">+</span></div></button>`;
   const endRow=(i+1)%cols===0||i===artists.length-1,rowStart=i-(i%cols);
   if(endRow&&open!=null&&open>=rowStart&&open<=i){const [bn,brs]=artists[open];
    h+=`<div class="bio"><div><h3 class="disp">${esc(bn).toUpperCase()}</h3><div class="mini">${brs.map(tile).join('')}</div></div><div class="facts">${Object.entries(linksFor(bn)).map(([k,u])=>`<div><a href="${u}" style="text-decoration:none">${k}</a><span>↗</span></div>`).join('')}</div></div>`}});
