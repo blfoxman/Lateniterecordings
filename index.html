@@ -214,6 +214,23 @@ button.cv{border:0;padding:0;cursor:pointer;font:inherit;color:inherit;text-alig
 #demo .dbody{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(32px,6vw,96px)}
 @media(max-width:900px){#demo .dhead,#demo .dbody{grid-template-columns:minmax(0,1fr)}}
 @media(prefers-reduced-motion:reduce){.acc-b.show{animation:none}}
+
+/* 3D: sections pop out then unfold like an old movie title card; cards tilt in space */
+.acc-sec{perspective:1800px;perspective-origin:50% 0}
+.acc-sec .head{transform-style:preserve-3d;transition:transform .5s cubic-bezier(.2,.8,.2,1)}
+.acc-sec .head:hover{transform:translateZ(30px) rotateX(4deg)}
+.acc-sec .head.pop{animation:pop .55s cubic-bezier(.2,.8,.2,1)}
+@keyframes pop{0%{transform:none}35%{transform:translateZ(160px) rotateX(-12deg) scale(1.02)}100%{transform:none}}
+.acc-b.show{animation:unfold .95s cubic-bezier(.16,.84,.24,1) both;transform-origin:50% 0;backface-visibility:hidden}
+@keyframes unfold{0%{opacity:0;transform:rotateX(-88deg) translateZ(-260px)}45%{opacity:1}100%{opacity:1;transform:none}}
+.fly{animation:fly .8s cubic-bezier(.16,.84,.24,1) both}
+@keyframes fly{0%{opacity:0;transform:translateZ(-420px) rotateY(-28deg) rotateX(14deg)}100%{opacity:1;transform:none}}
+.cat,.artists{perspective:1400px}
+.cv,.artist{transform-style:preserve-3d;transition:transform .35s cubic-bezier(.2,.8,.2,1),box-shadow .35s}
+.tilt{will-change:transform;z-index:2;box-shadow:0 30px 60px rgba(0,0,0,.8)}
+.hero canvas{transform:perspective(1300px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg)) scale(1.18);transition:transform .25s ease-out}
+.hero .over{transform:translate3d(var(--tx,0px),var(--ty,0px),0);transition:transform .25s ease-out}
+@media(prefers-reduced-motion:reduce){.acc-b.show,.fly,.acc-sec .head.pop{animation:none}.acc-sec .head:hover{transform:none}.hero canvas,.hero .over{transform:none}}
 </style>
 
 <nav class="pad">
@@ -456,5 +473,18 @@ document.querySelectorAll('nav ul a,a[href="#demo"],a[href="#releases"]').forEac
 
 /* Now Playing: latest release, refreshed daily from SoundCloud */
 fetch('latest.json').then(r=>r.json()).then(l=>{if(!l.url)return;const f=document.getElementById('nowp');const u='https://w.soundcloud.com/player/?url='+encodeURIComponent(l.url)+'&color=%23111111&auto_play=false&hide_related=true&show_comments=false&show_user=true&show_reposts=false&show_teaser=false&visual=true';if(f&&f.src!==u)f.src=u;document.getElementById('nowt').textContent=l.title.replace(/\s*\[Late Nite Recordings\]/i,'')}).catch(()=>{});
+
+/* 3D motion */
+{const still3d=matchMedia('(prefers-reduced-motion: reduce)').matches;const fine=matchMedia('(pointer:fine)').matches;
+ /* stagger cards flying in when a section opens */
+ const flyIn=root=>{if(still3d)return;[...root.querySelectorAll('.cv,.artist,.row')].slice(0,48).forEach((el,i)=>{el.classList.remove('fly');void el.offsetWidth;el.style.animationDelay=(i*28)+'ms';el.classList.add('fly');el.addEventListener('animationend',()=>{el.classList.remove('fly');el.style.animationDelay=''},{once:true})})};
+ document.querySelectorAll('.acc-sec .head').forEach(h=>h.addEventListener('click',()=>{if(still3d)return;h.classList.remove('pop');void h.offsetWidth;h.classList.add('pop');
+   setTimeout(()=>{let n=h.nextElementSibling;while(n&&!n.classList.contains('head')){if(n.classList.contains('show'))flyIn(n);n=n.nextElementSibling}const db=h.closest('#demo')?.querySelector('.dbody.show');if(db)flyIn(db)},40)}));
+ /* tilt covers and artists toward the pointer */
+ if(fine&&!still3d){document.addEventListener('pointermove',e=>{const el=e.target.closest('.cv,.artist');document.querySelectorAll('.tilt').forEach(t=>{if(t!==el){t.classList.remove('tilt');t.style.transform=''}});if(!el)return;
+   const r=el.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;el.classList.add('tilt');el.style.transform=`translateZ(40px) rotateX(${(-y*14).toFixed(2)}deg) rotateY(${(x*16).toFixed(2)}deg)`});
+  /* hero: rings and title drift in 3D with the pointer */
+  const hero=document.querySelector('.hero');hero.addEventListener('pointermove',e=>{const x=e.clientX/innerWidth-.5,y=e.clientY/innerHeight-.5;hero.style.setProperty('--rx',(y*-10)+'deg');hero.style.setProperty('--ry',(x*12)+'deg');hero.style.setProperty('--tx',(x*-18)+'px');hero.style.setProperty('--ty',(y*-12)+'px')});
+  hero.addEventListener('pointerleave',()=>['--rx','--ry','--tx','--ty'].forEach(k=>hero.style.removeProperty(k)))}}
 }
 </script>
