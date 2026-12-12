@@ -15,20 +15,54 @@
   <itunes:category text="Music"/>
   <itunes:explicit>false</itunes:explicit>
   <itunes:type>episodic</itunes:type>
-  <lastBuildDate>Sat, 12 Dec 2026 19:25:59 GMT</lastBuildDate>
+  <lastBuildDate>Sat, 12 Dec 2026 20:03:40 GMT</lastBuildDate>
 <item>
-      <guid isPermaLink="false">tag:soundcloud,2010:tracks/1788476344</guid>
-      <title>Late Nite Radio 01 (Guest Mix - AliHi)</title>
-      <pubDate>Fri, 15 Mar 2024 00:00:00 +0000</pubDate>
-      <link>https://soundcloud.com/lateniterec/late-nite-radio-01-guest-mix-alihi</link>
-      <itunes:duration>01:02:38</itunes:duration>
+      <guid isPermaLink="false">tag:soundcloud,2010:tracks/2455638351</guid>
+      <title>Late Nite Radio 001 By Sam Hendrix</title>
+      <pubDate>Sat, 12 Dec 2026 19:56:27 +0000</pubDate>
+      <link>https://soundcloud.com/lateniterec/late-nite-radio-001-by-samhendrix</link>
+      <itunes:duration>00:29:41</itunes:duration>
       <itunes:author>LATE NITE RECORDINGS</itunes:author>
       <itunes:explicit>no</itunes:explicit>
-      <itunes:summary>@alihimusic</itunes:summary>
-      <itunes:subtitle>@alihimusic</itunes:subtitle>
-      <description>@alihimusic</description>
-      <enclosure type="audio/mpeg" url="https://feeds.soundcloud.com/stream/1788476344-lateniterec-late-nite-radio-01-guest-mix-alihi.mp3" length="150341816"/>
-      <itunes:image href="https://i1.sndcdn.com/artworks-OtyTyaIebyo6Ogn3-wxVMZA-t3000x3000.jpg"/>
+      <itunes:summary>Late Nite Radio 001 — By Sam Hendrix
+
+Welcome to Late Nite Radio, a curated musical journey where hypnotic rhythms, deep grooves, Afro House and Middle Eastern influences come together.
+
+Hosted by Sam Hendrix, each episode explores the deeper side of electronic music, blending infectious percussion, atmospheric melodies and underground sounds.
+
+Designed for late nights, open minds and unforgettable moments.
+
+Turn up the volume. Feel the rhythm. Stay up late.
+
+Hosted &amp; Mixed by: Sam Hendrix
+Presented by: Late Nite Recordings
+Episode: 001
+
+Follow Sam Hendrix and Late Nite Recordings to stay connected with upcoming episodes and exclusive releases.
+
+#LateNiteRadio #SamHendrix #LateNiteRecordings #AfroHouse #MelodicHouse #OrganicHouse #DeepHouse #DJMix #ElectronicMusic #UndergroundMusic</itunes:summary>
+      <itunes:subtitle>Late Nite Radio 001 — By Sam Hendrix
+
+Welcome to …</itunes:subtitle>
+      <description>Late Nite Radio 001 — By Sam Hendrix
+
+Welcome to Late Nite Radio, a curated musical journey where hypnotic rhythms, deep grooves, Afro House and Middle Eastern influences come together.
+
+Hosted by Sam Hendrix, each episode explores the deeper side of electronic music, blending infectious percussion, atmospheric melodies and underground sounds.
+
+Designed for late nights, open minds and unforgettable moments.
+
+Turn up the volume. Feel the rhythm. Stay up late.
+
+Hosted &amp; Mixed by: Sam Hendrix
+Presented by: Late Nite Recordings
+Episode: 001
+
+Follow Sam Hendrix and Late Nite Recordings to stay connected with upcoming episodes and exclusive releases.
+
+#LateNiteRadio #SamHendrix #LateNiteRecordings #AfroHouse #MelodicHouse #OrganicHouse #DeepHouse #DJMix #ElectronicMusic #UndergroundMusic</description>
+      <enclosure type="audio/mpeg" url="https://feeds.soundcloud.com/stream/2455638351-lateniterec-late-nite-radio-001-by-samhendrix.mp3" length="71191404"/>
+      <itunes:image href="https://i1.sndcdn.com/artworks-5okX1vsWOsGG9i8H-YoyB9g-t3000x3000.jpg"/>
     </item>
 </channel>
 </rss>
