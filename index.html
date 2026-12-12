@@ -160,6 +160,12 @@ nav .logo img{height:38px;width:auto}
 footer{align-items:center}
 .flogo{height:64px;width:auto;opacity:.9}
 .cta h2{display:flex;align-items:center;gap:clamp(16px,3vw,48px)}
+
+.now{padding-block:clamp(40px,6vw,80px);border-bottom:1px solid var(--line)}
+.nowin{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:32px;align-items:center}
+.now h2{font-size:clamp(36px,4.6vw,64px);margin-top:10px}
+.now iframe{width:100%;height:300px;border:0;filter:grayscale(1) invert(1) contrast(.9);background:#000}
+@media(max-width:900px){.nowin{grid-template-columns:minmax(0,1fr)}}
 </style>
 
 <nav class="pad">
@@ -189,6 +195,10 @@ footer{align-items:center}
 </header>
 
 <div class="marq" aria-hidden="true"><div id="mq"></div></div>
+<section class="pad now" aria-label="Latest on SoundCloud"><div class="wrap nowin">
+  <div><div class="lbl"><span>Latest on SoundCloud</span></div><h2 class="disp">NOW<br>PLAYING</h2></div>
+  <iframe title="Late Nite Recordings on SoundCloud" loading="lazy" allow="autoplay" src="https://w.soundcloud.com/player/?url=https%3A//soundcloud.com/lateniterec&color=%23111111&auto_play=false&hide_related=true&show_comments=false&show_user=true&show_reposts=false&show_teaser=false&visual=false"></iframe>
+</div></section>
 
 <section id="releases" class="pad"><div class="wrap">
   <div class="head"><h2 class="disp">RELEASES<br>2027</h2><p>Seventeen originals across the year, one new record roughly every three weeks.</p></div>
