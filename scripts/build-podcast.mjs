@@ -1,8 +1,8 @@
-// Builds podcast.xml: The Late Nite Session episodes only (session 040 and up),
-// copied from the label's SoundCloud feed. Releases, live sets and older sessions are left out.
+// Builds podcast.xml: Late Nite Radio episodes only (titles like "Late Nite Radio 001 with Guest"),
+// copied from the label's SoundCloud feed. Releases, live sets and The Late Nite Session archive are left out.
 import fs from 'node:fs';
 const SRC = 'https://feeds.soundcloud.com/users/soundcloud:users:865750441/sounds.rss';
-const FROM = 40;               // first session number of the new podcast
+const FROM = 1;                // first episode number
 const SITE = 'https://lateniterecordings.com';
 const OUT = new URL('../podcast.xml', import.meta.url);
 
@@ -15,7 +15,7 @@ while (url && pages < 30) {
 }
 const keep = items.filter(it => {
   const t = (it.match(/<title>([\s\S]*?)<\/title>/) || [])[1] || '';
-  const m = t.match(/late\s*nite\s*session\s*0*(\d+)/i);
+  const m = t.match(/late\s*nite\s*radio\s*0*(\d+)/i);
   return m && +m[1] >= FROM;
 });
 const now = new Date().toUTCString();
@@ -23,16 +23,16 @@ const feed = `<?xml version="1.0" encoding="UTF-8"?>
 <rss version="2.0" xmlns:itunes="http://www.itunes.com/dtds/podcast-1.0.dtd" xmlns:atom="http://www.w3.org/2005/Atom">
 <channel>
   <atom:link href="${SITE}/podcast.xml" rel="self" type="application/rss+xml"/>
-  <title>The Late Nite Session</title>
+  <title>Late Nite Radio</title>
   <link>${SITE}/</link>
   <language>en</language>
   <copyright>Late Nite Recordings</copyright>
-  <description>The Late Nite Session is the DJ mix series from Late Nite Recordings, St. Louis: melodic house, techno and deep house from the label's artists and friends.</description>
-  <itunes:summary>The DJ mix series from Late Nite Recordings: melodic house, techno and deep house.</itunes:summary>
+  <description>Late Nite Radio is the half-hour DJ show from Late Nite Recordings, St. Louis: melodic house, techno and deep house from the label's artists and guests.</description>
+  <itunes:summary>Half-hour DJ sets from Late Nite Recordings and guests: melodic house, techno and deep house.</itunes:summary>
   <itunes:author>Late Nite Recordings</itunes:author>
   <itunes:owner><itunes:name>Late Nite Recordings</itunes:name><itunes:email>management@lateniterecordings.com</itunes:email></itunes:owner>
   <itunes:image href="${SITE}/podcast-cover.jpg"/>
-  <image><url>${SITE}/podcast-cover.jpg</url><title>The Late Nite Session</title><link>${SITE}/</link></image>
+  <image><url>${SITE}/podcast-cover.jpg</url><title>Late Nite Radio</title><link>${SITE}/</link></image>
   <itunes:category text="Music"/>
   <itunes:explicit>false</itunes:explicit>
   <itunes:type>episodic</itunes:type>
