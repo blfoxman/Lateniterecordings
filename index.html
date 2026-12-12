@@ -87,6 +87,10 @@ section{padding-block:clamp(64px,10vw,140px)}
 .artist:hover .pic img{filter:grayscale(0);transform:scale(1.06)}
 .artists{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:2px;background:var(--line);border:1px solid var(--line)}
 .artist{background:#000;position:relative;cursor:pointer;border:0;padding:0;color:inherit;text-align:left;font:inherit;display:flex;flex-direction:column}
+.artist .nm{width:100%;background:none;border:0;color:inherit;font:inherit;text-align:left;cursor:pointer}
+.artist .pic{display:block}
+.artist .sp{position:absolute;left:12px;top:12px;font-size:12px;background:#fff;color:#000;padding:4px 10px;opacity:0;transition:opacity .3s}
+.artist .pic:hover .sp,.artist .pic:focus-visible .sp{opacity:1}
 .artist .pic{aspect-ratio:1;position:relative;overflow:hidden;background:#080808}
 .artist .pic svg{position:absolute;inset:0;width:100%;height:100%;transition:transform .8s cubic-bezier(.2,.7,.2,1)}
 .artist:hover .pic svg{transform:scale(1.06)}
@@ -94,7 +98,7 @@ section{padding-block:clamp(64px,10vw,140px)}
 .artist h3{font-family:Archivo,sans-serif;font-stretch:120%;font-weight:700;font-size:clamp(20px,2vw,28px);line-height:1;margin:0;letter-spacing:-.02em}
 .artist .gn{color:var(--mute);font-size:13px;margin-top:6px}
 .artist .plus{font-size:22px;line-height:1;color:var(--mute);transition:transform .3s}
-.artist[aria-expanded=true] .plus{transform:rotate(45deg);color:#fff}
+.artist .nm[aria-expanded=true] .plus{transform:rotate(45deg);color:#fff}
 .bio{grid-column:1/-1;background:#0a0a0a;padding:clamp(24px,4vw,48px);display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:32px}
 .bio h3{font-size:clamp(36px,5vw,72px)}
 .bio p{color:#cfcfcf;max-width:36em}
@@ -276,13 +280,13 @@ const buildArtists=()=>{const m=new Map();REL.forEach(r=>r.artists.forEach(a=>{i
 const linksFor=n=>({Proton:PR+'/search?q='+enc(n),Beatport:BP+'/search?q='+enc(n),Spotify:'https://open.spotify.com/search/'+enc(n),YouTube:'https://www.youtube.com/results?search_query='+enc(n),...(EXTRA[n]||{})});
 const artEl=document.getElementById('art');
 const drawArtists=(open)=>{let h='';const cols=innerWidth<=600?2:innerWidth<=900?3:4;
- artists.forEach(([n,rs],i)=>{h+=`<button class="artist" type="button" data-i="${i}" aria-expanded="${open===i}"><div class="pic"><img alt="" src="artists/${slug(n)}.jpg" data-fb="${cover(rs[0])}" onerror="if(this.dataset.fb){this.src=this.dataset.fb;this.dataset.fb=''}else this.remove()"></div><div class="nm"><div><h3>${esc(n)}</h3><div class="gn">${rs.length} release${rs.length>1?'s':''}</div></div><span class="plus">+</span></div></button>`;
+ artists.forEach(([n,rs],i)=>{h+=`<div class="artist" data-i="${i}"><a class="pic" href="${linksFor(n).Spotify}" aria-label="${esc(n)} on Spotify"><img alt="" src="artists/${slug(n)}.jpg" data-fb="${cover(rs[0])}" onerror="if(this.dataset.fb){this.src=this.dataset.fb;this.dataset.fb=''}else this.remove()"><span class="sp">Spotify ↗</span></a><button class="nm" type="button" aria-expanded="${open===i}"><div><h3>${esc(n)}</h3><div class="gn">${rs.length} release${rs.length>1?'s':''}</div></div><span class="plus">+</span></button></div>`;
   const endRow=(i+1)%cols===0||i===artists.length-1,rowStart=i-(i%cols);
   if(endRow&&open!=null&&open>=rowStart&&open<=i){const [bn,brs]=artists[open];
    h+=`<div class="bio"><div><h3 class="disp">${esc(bn).toUpperCase()}</h3><div class="mini">${brs.map(tile).join('')}</div></div><div class="facts">${Object.entries(linksFor(bn)).map(([k,u])=>`<div><a href="${u}" style="text-decoration:none">${k}</a><span>↗</span></div>`).join('')}</div></div>`}});
  artEl.innerHTML=h};
 let openA=null;
-artEl.addEventListener('click',e=>{const b=e.target.closest('.artist');if(!b)return;const i=+b.dataset.i;openA=openA===i?null:i;drawArtists(openA)});
+artEl.addEventListener('click',e=>{const t=e.target.closest('.nm');if(!t)return;const b=t.closest('.artist');const i=+b.dataset.i;openA=openA===i?null:i;drawArtists(openA)});
 let rz;addEventListener('resize',()=>{clearTimeout(rz);rz=setTimeout(()=>{drawArtists(openA);renderArch()},150)});
 (async()=>{try{REL=await fetch('releases.json').then(r=>r.json())}catch(_){REL=[]}
  try{COV=await fetch('covers.json').then(r=>r.ok?r.json():{})}catch(_){COV={}}
