@@ -178,6 +178,10 @@ footer{align-items:center}
 .now h2{font-size:clamp(36px,4.6vw,64px);margin-top:10px}
 .now iframe{width:100%;height:300px;border:0;filter:grayscale(1) invert(1) contrast(.9);background:#000}
 @media(max-width:900px){.nowin{grid-template-columns:minmax(0,1fr)}}
+
+button.mix{border:0;color:inherit;font:inherit;text-align:left;cursor:pointer;width:100%}
+.mix .mplay{font-size:13px;font-weight:600;margin-top:4px}
+.mix.on{background:#111}.mix.on .wave i{background:#fff}
 </style>
 
 <nav class="pad">
@@ -338,15 +342,18 @@ let rz;addEventListener('resize',()=>{clearTimeout(rz);rz=setTimeout(()=>{drawAr
  const mir=REL.find(r=>/mirage/i.test(r.title));
  if(mir){const sv=document.getElementById('sl');const im=new Image();im.alt='Mirage cover';im.style.cssText='position:absolute;inset:0;width:100%;height:100%;object-fit:cover';im.onload=()=>sv.replaceWith(im);im.src=cover(mir).replace('/350/','/700/').replace('_350.','_700.');im.onerror=()=>{im.onerror=null;im.src=cover(mir)}}})();
 
-/* mixes */
-/* [session, guest, year, length, date] from Apple Podcasts */
-const mixes=[['036','Sam Hendrix','2024','1h 05m','Nov 9, 2024'],['035','Mr Shark','2024','47m','Nov 9, 2024'],['034','Kasra Samverdi','2024','55m','Nov 9, 2024'],['033','Mr Shark','2024','1h 20m','May 27, 2024'],['032','Sam Hendrix','2024','1h 34m','May 27, 2024'],['031','Mr Shark & Heatiack','2023','1h 03m','Oct 15, 2023'],['030','Arsanal','2023','32m','Mar 26, 2023'],['029','Ali Hi','2023','53m','Mar 19, 2023'],['028','Mr Shark','2022','53m','Oct 12, 2022'],['027','Madjoker','2022','53m','Aug 12, 2022']].map(m=>['Session '+m[0],m[1],m[2],m[3],m[4]]);
-const cats=['All','2024','2023','2022'];let cat='All';
-const fl=document.getElementById('flt'),mg=document.getElementById('mixg');
-const drawMixes=()=>{fl.innerHTML=cats.map(c=>`<button type="button" aria-pressed="${c===cat}">${c}</button>`).join('');
- mg.innerHTML=mixes.filter(m=>cat==='All'||m[2]===cat).map((m,k)=>{seed=13+k*7+m[0].length;const bars=Array.from({length:56},(_,i)=>`<i style="height:${Math.round((Math.sin(i/56*Math.PI)*.6+.3)*(.45+rnd()*.55)*100)}%"></i>`).join('');
- return `<a class="mix" style="text-decoration:none" href="https://podcasts.apple.com/us/podcast/late-nite-recordings/id1530512535"><div class="top"><span>The Late Nite Session</span><span>${m[4]}</span></div><h3>${m[0]}</h3><div class="meta">${esc(m[1])} · ${m[3]}</div><div class="wave">${bars}</div></a>`}).join('')};
-fl.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;cat=b.textContent;drawMixes()});drawMixes();
+/* mixes: The Late Nite Session, from mixes.json (synced daily from the podcast feed) */
+let MIX=[],cat='All';const fl=document.getElementById('flt'),mg=document.getElementById('mixg');
+const au=new Audio();au.preload='none';let playingMix=null;
+const mdate=s=>new Date(s+'T12:00:00').toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric'});
+const drawMixes=()=>{const yrs=['All',...new Set(MIX.map(m=>m.date.slice(0,4)))];fl.innerHTML=yrs.map(c=>`<button type="button" aria-pressed="${c===cat}">${c}</button>`).join('');
+ mg.innerHTML=MIX.filter(m=>cat==='All'||m.date.startsWith(cat)).map((m,k)=>{seed=13+(+m.n)*7;const bars=Array.from({length:56},()=>`<i style="height:${Math.round((.45+rnd()*.55)*100)}%"></i>`).join('');
+ const on=playingMix===m.n;return `<button type="button" class="mix${on?' on':''}" data-n="${m.n}"><div class="top"><span>The Late Nite Session</span><span>${mdate(m.date)}</span></div><h3>Session ${esc(m.n)}</h3><div class="meta">${esc(m.guest)} · ${esc(m.dur)}</div><div class="wave">${bars}</div><span class="mplay">${on?'❚❚ Pause':'▶ Play'}</span></button>`}).join('')};
+fl.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;cat=b.textContent;drawMixes()});
+mg.addEventListener('click',e=>{const b=e.target.closest('.mix');if(!b)return;const m=MIX.find(x=>x.n===b.dataset.n);if(!m)return;
+ if(playingMix===m.n){au.pause();playingMix=null}else{au.src=m.mp3;au.play().catch(()=>{});playingMix=m.n}drawMixes()});
+au.addEventListener('ended',()=>{playingMix=null;drawMixes()});
+fetch('mixes.json').then(r=>r.json()).then(d=>{MIX=d;drawMixes()}).catch(()=>{});
 
 /* demo form */
 const df=document.getElementById('df'),dm=document.getElementById('dmsg');
