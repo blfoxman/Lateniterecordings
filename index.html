@@ -1,13 +1,13 @@
 <meta charset="utf-8">
 <link rel="icon" href="logo.png">
 <title>Late Nite Recordings | Melodic House &amp; Techno Label, St. Louis</title>
-<meta name="description" content="Late Nite Recordings is an independent electronic music label from St. Louis releasing melodic house, techno, deep and progressive house since 2020. Releases, artists, DJ mixes and demo submissions.">
+<meta name="description" content="Late Nite Recordings is an independent electronic music label from St. Louis releasing melodic house, techno, deep and progressive house since 2020. Releases, artists and demo submissions.">
 <link rel="canonical" href="https://lateniterecordings.com/">
 <meta name="robots" content="index,follow">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Late Nite Recordings">
 <meta property="og:title" content="Late Nite Recordings | Melodic House &amp; Techno Label">
-<meta property="og:description" content="Independent melodic house and techno label from St. Louis. Releases, artists, The Late Nite Session mixes and demo submissions.">
+<meta property="og:description" content="Independent melodic house and techno label from St. Louis. Releases, artists and demo submissions.">
 <meta property="og:url" content="https://lateniterecordings.com/">
 <meta property="og:image" content="https://lateniterecordings.com/og.jpg">
 <meta name="twitter:card" content="summary_large_image">
@@ -186,7 +186,7 @@ button.mix{border:0;color:inherit;font:inherit;text-align:left;cursor:pointer;wi
 
 <nav class="pad">
   <a class="logo" href="#top" aria-label="Late Nite Recordings"><img src="logo.png" alt=""><span>LATE NITE</span></a>
-  <ul><li><a href="#releases">Releases</a></li><li><a href="#artists">Artists</a></li><li><a href="#mixes">Mixes</a></li><li><a href="#demo">Submit</a></li></ul>
+  <ul><li><a href="#releases">Releases</a></li><li><a href="#artists">Artists</a></li><li><a href="#demo">Submit</a></li></ul>
 </nav>
 
 <header class="hero" id="top">
@@ -230,13 +230,6 @@ button.mix{border:0;color:inherit;font:inherit;text-align:left;cursor:pointer;wi
 <section id="artists" class="pad" style="padding-top:0"><div class="wrap">
   <div class="head"><h2 class="disp">ARTISTS</h2><p>Everyone who has released on Late Nite. Tap a name for their records and where to listen.</p></div>
   <div class="artists" id="art"></div>
-</div></section>
-
-<section id="mixes" class="pad" style="padding-top:0"><div class="wrap">
-  <div class="head"><h2 class="disp">THE LATE<br>NITE SESSION</h2><p>The label's DJ mix series: guest sets from the roster and friends, on SoundCloud and Apple Podcasts.</p></div>
-  <div class="filters" id="flt"></div>
-  <div class="mixes" id="mixg"></div>
-  <div class="btns" style="margin-top:20px"><a class="btn" href="https://soundcloud.com/lateniterec">All sessions on SoundCloud</a><a class="btn ghost" href="https://podcasts.apple.com/us/podcast/late-nite-recordings/id1530512535">Apple Podcasts</a></div>
 </div></section>
 
 <section id="demo" class="pad demo"><div>
@@ -342,19 +335,6 @@ let rz;addEventListener('resize',()=>{clearTimeout(rz);rz=setTimeout(()=>{drawAr
  const mir=REL.find(r=>/mirage/i.test(r.title));
  if(mir){const sv=document.getElementById('sl');const im=new Image();im.alt='Mirage cover';im.style.cssText='position:absolute;inset:0;width:100%;height:100%;object-fit:cover';im.onload=()=>sv.replaceWith(im);im.src=cover(mir).replace('/350/','/700/').replace('_350.','_700.');im.onerror=()=>{im.onerror=null;im.src=cover(mir)}}})();
 
-/* mixes: The Late Nite Session, from mixes.json (synced daily from the podcast feed) */
-let MIX=[],cat='All';const fl=document.getElementById('flt'),mg=document.getElementById('mixg');
-const au=new Audio();au.preload='none';let playingMix=null;
-const mdate=s=>new Date(s+'T12:00:00').toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric'});
-const drawMixes=()=>{const yrs=['All',...new Set(MIX.map(m=>m.date.slice(0,4)))];fl.innerHTML=yrs.map(c=>`<button type="button" aria-pressed="${c===cat}">${c}</button>`).join('');
- mg.innerHTML=MIX.filter(m=>cat==='All'||m.date.startsWith(cat)).map((m,k)=>{seed=13+(+m.n)*7;const bars=Array.from({length:56},()=>`<i style="height:${Math.round((.45+rnd()*.55)*100)}%"></i>`).join('');
- if(m.sc)return `<a class="mix" style="text-decoration:none" href="${m.sc}"><div class="top"><span>The Late Nite Session</span><span>${mdate(m.date)}</span></div><h3>Session ${esc(m.n)}</h3><div class="meta">${esc(m.guest)}</div><div class="wave">${bars}</div><span class="mplay">▶ Listen on SoundCloud ↗</span></a>`;
- const on=playingMix===m.n;return `<button type="button" class="mix${on?' on':''}" data-n="${m.n}"><div class="top"><span>The Late Nite Session</span><span>${mdate(m.date)}</span></div><h3>Session ${esc(m.n)}</h3><div class="meta">${esc(m.guest)}${m.dur?' · '+esc(m.dur):''}</div><div class="wave">${bars}</div><span class="mplay">${on?'❚❚ Pause':'▶ Play'}</span></button>`}).join('')};
-fl.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;cat=b.textContent;drawMixes()});
-mg.addEventListener('click',e=>{const b=e.target.closest('.mix');if(!b)return;const m=MIX.find(x=>x.n===b.dataset.n);if(!m)return;
- if(playingMix===m.n){au.pause();playingMix=null}else{au.src=m.mp3;au.play().catch(()=>{});playingMix=m.n}drawMixes()});
-au.addEventListener('ended',()=>{playingMix=null;drawMixes()});
-fetch('mixes.json').then(r=>r.json()).then(d=>{MIX=d;drawMixes()}).catch(()=>{});
 
 /* demo form */
 const df=document.getElementById('df'),dm=document.getElementById('dmsg');
