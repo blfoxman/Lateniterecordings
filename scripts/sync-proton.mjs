@@ -52,6 +52,14 @@ for (const r of fresh) {
     if (d) r.date = d[0];
   } catch (e) { /* keep going without a date */ }
 }
+// latest SoundCloud release for the site's Now Playing player
+try {
+  await page.goto('https://soundcloud.com/lateniterec/tracks', { waitUntil: 'domcontentloaded', timeout: 60000 });
+  await page.waitForSelector('.soundTitle__title', { timeout: 30000 });
+  const list = await page.evaluate(() => [...document.querySelectorAll('.soundList__item .soundTitle__title')].map(a => ({ title: a.innerText.trim(), url: 'https://soundcloud.com' + a.getAttribute('href') })));
+  const rel = list.find(x => !/(live set|set by|session|late nite radio|podcast|mixtape)/i.test(x.title) && / - /.test(x.title));
+  if (rel) fs.writeFileSync(new URL('../latest.json', import.meta.url), JSON.stringify(rel) + '\n');
+} catch (e) { console.log('SoundCloud check skipped:', e.message); }
 await browser.close();
 if (!fresh.length) { console.log('No new releases.'); process.exit(0); }
 const today = new Date().toISOString().slice(0, 10);

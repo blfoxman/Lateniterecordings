@@ -13,13 +13,6 @@ while (url && pages < 30) {
   url = (xml.match(/<atom:link href="([^"]+)" rel="next"/) || [])[1]?.replace(/&amp;/g, '&');
   pages++;
 }
-// latest release for the site's Now Playing player (skips sets, sessions and podcast episodes)
-const isRelease = t => !/(live set|set by|session|late nite radio|podcast|mixtape)/i.test(t) && / - /.test(t);
-for (const it of items) {
-  const t = ((it.match(/<title>([\s\S]*?)<\/title>/) || [])[1] || '').trim();
-  const link = ((it.match(/<link>([\s\S]*?)<\/link>/) || [])[1] || '').trim();
-  if (link && isRelease(t)) { fs.writeFileSync(new URL('../latest.json', import.meta.url), JSON.stringify({ title: t, url: link }) + '\n'); break; }
-}
 const keep = items.filter(it => {
   const t = (it.match(/<title>([\s\S]*?)<\/title>/) || [])[1] || '';
   const m = t.match(/late\s*nite\s*radio\W*0*(\d+)/i);
