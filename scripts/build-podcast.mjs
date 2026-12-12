@@ -15,7 +15,7 @@ while (url && pages < 30) {
 }
 const keep = items.filter(it => {
   const t = (it.match(/<title>([\s\S]*?)<\/title>/) || [])[1] || '';
-  const m = t.match(/late\s*nite\s*radio\s*0*(\d+)/i);
+  const m = t.match(/late\s*nite\s*radio\W*0*(\d+)/i);
   return m && +m[1] >= FROM;
 });
 const now = new Date().toUTCString();

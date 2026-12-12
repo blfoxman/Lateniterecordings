@@ -193,6 +193,17 @@ button.cv{border:0;padding:0;cursor:pointer;font:inherit;color:inherit;text-alig
 .rdet .ra{color:#bbb;margin:0 0 18px}
 .rdet .facts div{display:flex;justify-content:space-between;padding:12px 0;border-bottom:1px solid var(--line);font-size:15px}
 @media(max-width:600px){.rdet{grid-template-columns:minmax(0,1fr)}.rdet>img{max-width:260px}.cv .dt{font-size:10px;left:5px;top:5px;padding:2px 5px}}
+
+/* one view at a time: home, releases, artists, submit */
+body[data-view=home] #releases,body[data-view=home] #artists,body[data-view=home] #demo{display:none}
+body:not([data-view=home]) .hero,body:not([data-view=home]) .marq,body:not([data-view=home]) .now,body:not([data-view=home]) #contact{display:none}
+body[data-view=releases] #artists,body[data-view=releases] #demo{display:none}
+body[data-view=artists] #releases,body[data-view=artists] #demo{display:none}
+body[data-view=demo] #releases,body[data-view=demo] #artists{display:none}
+body:not([data-view=home]) main>section:not(.hero){padding-top:calc(env(safe-area-inset-top,0px) + 130px)!important;min-height:80vh}
+body:not([data-view=home]) #demo{border-top:0}
+nav ul a.cur{opacity:1;text-decoration:underline;text-underline-offset:6px}
+[hidden]{display:none!important}
 </style>
 
 <nav class="pad">
@@ -200,6 +211,7 @@ button.cv{border:0;padding:0;cursor:pointer;font:inherit;color:inherit;text-alig
   <ul><li><a href="#releases">Releases</a></li><li><a href="#artists">Artists</a></li><li><a href="#demo">Submit</a></li></ul>
 </nav>
 
+<main>
 <header class="hero" id="top">
   <canvas id="cv" aria-hidden="true"></canvas>
   <div class="grain"></div><div class="fade"></div>
@@ -277,6 +289,7 @@ button.cv{border:0;padding:0;cursor:pointer;font:inherit;color:inherit;text-alig
   </div>
 </div></section>
 
+</main>
 <footer class="pad"><img class="flogo" src="logo.png" alt="Late Nite Recordings"><span>© 2026 Late Nite Recordings</span><span>St. Louis, Missouri</span></footer>
 
 <script>
@@ -413,5 +426,12 @@ function frame(ts){const t=ts/1000;
  const gr=cx.createRadialGradient(ox,oy,0,ox,oy,R*.22*(1+low*.5));gr.addColorStop(0,`rgba(255,255,255,${(.18+low*.5).toFixed(3)})`);gr.addColorStop(1,'rgba(255,255,255,0)');cx.fillStyle=gr;cx.fillRect(0,0,W,H);
  if(!still)requestAnimationFrame(frame)}
 still?frame(0):requestAnimationFrame(frame);
+
+/* simple views: #releases, #artists, #demo; anything else is home */
+const VIEWS=['releases','artists','demo'];
+const route=()=>{const v=location.hash.slice(1);const view=VIEWS.includes(v)?v:'home';document.body.dataset.view=view;
+ document.querySelectorAll('nav ul a').forEach(a=>a.classList.toggle('cur',a.getAttribute('href')==='#'+view));
+ window.scrollTo(0,0);if(view!=='home'){try{renderArch();drawArtists(openA)}catch(_){}}};
+addEventListener('hashchange',route);route();
 }
 </script>
