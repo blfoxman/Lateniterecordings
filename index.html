@@ -83,7 +83,7 @@ section{padding-block:clamp(64px,10vw,140px)}
 .cv .ov b{font-family:Archivo,sans-serif;font-stretch:115%;font-size:15px;line-height:1.1}
 .cv .ov i{font-style:normal;font-size:12px;color:#bbb}
 .mini{display:grid;grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:2px;margin-top:20px}
-.artist .pic img{position:absolute;inset:14%;width:72%;height:72%;border-radius:50%;box-shadow:0 18px 40px rgba(0,0,0,.6);object-fit:cover;filter:grayscale(1) contrast(1.15) brightness(.85);transition:filter .5s,transform .8s cubic-bezier(.2,.7,.2,1)}
+.artist .pic img{position:absolute;inset:0;width:100%;height:100%;border-radius:50%;object-fit:cover;filter:grayscale(1) contrast(1.15) brightness(.85);transition:filter .5s,transform .8s cubic-bezier(.2,.7,.2,1)}
 .artist:hover .pic img{filter:grayscale(0);transform:scale(1.06)}
 .artists{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:2px;background:var(--line);border:1px solid var(--line)}
 .artist{background:#000;position:relative;cursor:pointer;border:0;padding:0;color:inherit;text-align:left;font:inherit;display:flex;flex-direction:column}
@@ -145,6 +145,13 @@ footer{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;paddin
 @media(max-width:900px){.over{grid-template-columns:minmax(0,1fr)}.head{grid-template-columns:minmax(0,1fr)}.head p{justify-self:start}.rel{grid-template-columns:minmax(0,1fr)}.sleeve{position:relative;top:0;max-width:440px}.mixes{grid-template-columns:repeat(2,minmax(0,1fr))}.artists{grid-template-columns:repeat(3,minmax(0,1fr))}.cat{grid-template-columns:repeat(4,minmax(0,1fr))}.bio{grid-template-columns:minmax(0,1fr)}.demo{grid-template-columns:minmax(0,1fr)}.cgrid{grid-template-columns:repeat(2,minmax(0,1fr))}.row{grid-template-columns:3em minmax(0,1fr) auto auto}.row .a{display:none}}
 @media(max-width:600px){nav ul li:nth-child(n+4){display:none}nav ul{gap:12px;font-size:13px}.hero{min-height:700px}.row{grid-template-columns:2.6em minmax(0,1fr) auto}.row .pill{display:none}.mixes{grid-template-columns:minmax(0,1fr)}.mix{min-height:230px}.cat{grid-template-columns:repeat(3,minmax(0,1fr))}.artists{grid-template-columns:repeat(2,minmax(0,1fr))}.cv .ov{opacity:1;transform:none;padding:20px 8px 6px}.cv .ov b{font-size:12px}.cv .ov i{display:none}form{grid-template-columns:minmax(0,1fr)}.cgrid{grid-template-columns:minmax(0,1fr)}.artist .nm{padding:14px}}
 @media(prefers-reduced-motion:reduce){.marq div{animation:none}}
+
+.artist{transition:background .3s}
+.artist:hover{background:#141414}
+.artist .pic:not(.sp-embed){margin:18px 18px 0;border-radius:50%;box-shadow:0 10px 30px rgba(0,0,0,.7);background:#111}
+.artist .nm{padding:14px 18px 20px}
+.artist h3{font-family:Inter,sans-serif;font-stretch:100%;font-weight:700;font-size:17px;letter-spacing:0}
+.artist .sp{left:50%;top:auto;bottom:10%;transform:translateX(-50%)}
 </style>
 
 <nav class="pad">
@@ -283,7 +290,7 @@ const buildArtists=()=>{const m=new Map();REL.forEach(r=>r.artists.forEach(a=>{i
 const linksFor=n=>({Proton:PR+'/search?q='+enc(n),Beatport:BP+'/search?q='+enc(n),Spotify:SPOTIFY[n]?'https://open.spotify.com/artist/'+SPOTIFY[n]:'https://open.spotify.com/search/'+enc(n),YouTube:'https://www.youtube.com/results?search_query='+enc(n),...(EXTRA[n]||{})});
 const artEl=document.getElementById('art');
 const drawArtists=(open)=>{let h='';const cols=innerWidth<=600?2:innerWidth<=900?3:4;
- artists.forEach(([n,rs],i)=>{h+=SPOTIFY[n]?`<div class="artist" data-i="${i}"><div class="pic sp-embed"><iframe loading="lazy" title="${esc(n)} on Spotify" src="https://open.spotify.com/embed/artist/${SPOTIFY[n]}?theme=0" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"></iframe></div><button class="nm" type="button" aria-expanded="${open===i}"><div><h3>${esc(n)}</h3><div class="gn">${rs.length} release${rs.length>1?'s':''}</div></div><span class="plus">+</span></button></div>`:`<div class="artist" data-i="${i}"><a class="pic" href="${linksFor(n).Spotify}" aria-label="${esc(n)} on Spotify"><img alt="" src="artists/${slug(n)}.jpg" data-fb="${cover(rs[0])}" onerror="if(this.dataset.fb){this.src=this.dataset.fb;this.dataset.fb=''}else this.remove()"><span class="sp">Spotify ↗</span></a><button class="nm" type="button" aria-expanded="${open===i}"><div><h3>${esc(n)}</h3><div class="gn">${rs.length} release${rs.length>1?'s':''}</div></div><span class="plus">+</span></button></div>`;
+ artists.forEach(([n,rs],i)=>{h+=SPOTIFY[n]?`<div class="artist" data-i="${i}"><div class="pic sp-embed"><iframe loading="lazy" title="${esc(n)} on Spotify" src="https://open.spotify.com/embed/artist/${SPOTIFY[n]}?theme=0" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"></iframe></div><button class="nm" type="button" aria-expanded="${open===i}"><div><h3>${esc(n)}</h3><div class="gn">Artist · ${rs.length} release${rs.length>1?'s':''}</div></div><span class="plus">+</span></button></div>`:`<div class="artist" data-i="${i}"><a class="pic" href="${linksFor(n).Spotify}" aria-label="${esc(n)} on Spotify"><img alt="" src="artists/${slug(n)}.jpg" data-fb="${cover(rs[0])}" onerror="if(this.dataset.fb){this.src=this.dataset.fb;this.dataset.fb=''}else this.remove()"><span class="sp">Spotify ↗</span></a><button class="nm" type="button" aria-expanded="${open===i}"><div><h3>${esc(n)}</h3><div class="gn">Artist · ${rs.length} release${rs.length>1?'s':''}</div></div><span class="plus">+</span></button></div>`;
   const endRow=(i+1)%cols===0||i===artists.length-1,rowStart=i-(i%cols);
   if(endRow&&open!=null&&open>=rowStart&&open<=i){const [bn,brs]=artists[open];
    h+=`<div class="bio"><div><h3 class="disp">${esc(bn).toUpperCase()}</h3><div class="mini">${brs.map(tile).join('')}</div></div><div class="facts">${Object.entries(linksFor(bn)).map(([k,u])=>`<div><a href="${u}" style="text-decoration:none">${k}</a><span>↗</span></div>`).join('')}</div></div>`}});
