@@ -1,0 +1,360 @@
+<meta charset="utf-8">
+<title>Late Nite Recordings</title>
+<meta name="claude:search" content="A black-and-white cinematic website for an independent electronic music label covering melodic house, techno and deep house. Visitors see an audio-reactive hero visual, a release countdown, the 2027 release calendar, an artist roster, DJ mix archive and a demo submission form. It resembles underground techno label sites.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..900&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE occasion, hushed and nocturnal, a club at 4am
+   IDEA a pressed vinyl sleeve and a strobe-lit room: rings, grooves, fog, one white light
+   PICTURE full-bleed canvas of warped concentric grooves that pulse with a synthesized beat
+   COLOUR pure black ground, white ink, greys #8a8a8a and #262626, no hue
+   TYPE Archivo expanded 800 display + Inter text
+   LAYOUT laptop: canvas fills first screen, label name huge bottom-left, next release bottom-right; phone: stacked */
+:root{color-scheme:dark;--bg:#000;--ink:#f4f4f4;--mute:#8a8a8a;--line:#262626;--panel:#0c0c0c}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+.pad{padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1320px;margin:0 auto}
+.disp{font-family:Archivo,Inter,sans-serif;font-stretch:125%;font-weight:800;letter-spacing:-.03em;line-height:.92;margin:0}
+nav{position:fixed;top:0;left:0;right:0;z-index:20;padding-top:calc(env(safe-area-inset-top,0px) + 18px);padding-bottom:18px;display:flex;justify-content:space-between;align-items:center;mix-blend-mode:difference}
+nav .logo{font-family:Archivo,sans-serif;font-stretch:125%;font-weight:800;font-size:15px;text-decoration:none;letter-spacing:-.01em;white-space:nowrap}
+nav ul{display:flex;gap:clamp(12px,2.2vw,32px);list-style:none;margin:0;padding:0;font-size:14px}
+nav ul a{text-decoration:none;opacity:.8}
+nav ul a:hover{opacity:1}
+.hero{position:relative;height:100svh;min-height:640px;overflow:hidden;background:#000}
+.hero canvas{position:absolute;inset:0;width:100%;height:100%}
+.grain{position:absolute;inset:-50%;opacity:.07;pointer-events:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.9' numOctaves='3'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+.fade{position:absolute;inset:auto 0 0 0;height:50%;background:linear-gradient(transparent,#000);pointer-events:none}
+.over{position:absolute;inset:auto 0 0 0;padding-bottom:clamp(24px,5vh,56px);display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:32px;align-items:end}
+.hero h1{font-size:clamp(50px,10.5vw,170px)}
+.hero h1 span{display:block}
+.tag{color:var(--mute);margin:18px 0 0;font-size:15px;max-width:34em}
+.next{border-top:1px solid #fff;padding-top:14px}
+.lbl{display:flex;justify-content:space-between;gap:12px;font-size:13px;color:var(--mute)}
+.next h2{font-size:clamp(36px,4.6vw,64px);margin:8px 0 2px}
+.next .by{color:var(--mute);font-size:14px;margin-bottom:14px}
+.cd{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-bottom:16px}
+.cd div{border:1px solid var(--line);padding:10px 8px;background:rgba(0,0,0,.55);backdrop-filter:blur(6px)}
+.cd b{display:block;font-family:Archivo,sans-serif;font-stretch:110%;font-size:clamp(24px,2.6vw,36px);font-weight:700;font-variant-numeric:tabular-nums;line-height:1}
+.cd small{font-size:12px;color:var(--mute)}
+.btns{display:flex;gap:10px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:46px;padding:0 20px;border:1px solid #fff;background:#fff;color:#000;font:600 14px Inter,sans-serif;text-decoration:none;cursor:pointer;transition:background .2s,color .2s}
+.btn.ghost{background:transparent;color:#fff}
+.btn:hover{background:#000;color:#fff}
+.btn.ghost:hover{background:#fff;color:#000}
+.btn:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid #fff;outline-offset:2px}
+.ic{width:10px;height:10px;background:currentColor;clip-path:polygon(0 0,100% 50%,0 100%)}
+.on .ic{clip-path:none;width:9px}
+.marq{border-block:1px solid var(--line);overflow:hidden;white-space:nowrap;padding-block:16px}
+.marq div{display:inline-block;animation:mq 40s linear infinite;font-family:Archivo,sans-serif;font-stretch:125%;font-weight:300;font-size:clamp(22px,3vw,40px);letter-spacing:-.02em}
+.marq i{font-style:normal;color:var(--mute);margin:0 .6em}
+@keyframes mq{to{transform:translateX(-50%)}}
+section{padding-block:clamp(64px,10vw,140px)}
+.head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:32px;align-items:end;margin-bottom:clamp(32px,5vw,64px)}
+.head h2{font-size:clamp(44px,7vw,112px)}
+.head p{color:var(--mute);margin:0;max-width:30em;justify-self:end}
+.rel{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(24px,4vw,64px);align-items:start}
+.sleeve{position:sticky;top:90px;aspect-ratio:1;background:#0a0a0a;border:1px solid var(--line);overflow:hidden}
+.sleeve svg{position:absolute;inset:0;width:100%;height:100%}
+.sleeve .cap{position:absolute;left:18px;right:18px;bottom:16px;display:flex;justify-content:space-between;font-size:13px;mix-blend-mode:difference}
+.list{border-top:1px solid var(--line)}
+.row{display:grid;grid-template-columns:3.2em minmax(0,1fr) minmax(0,.8fr) auto auto;gap:16px;align-items:center;padding:16px 4px;border-bottom:1px solid var(--line);transition:background .2s,padding .2s}
+.row:hover{background:var(--panel);padding-left:12px}
+.row .n{color:var(--mute);font-variant-numeric:tabular-nums;font-size:13px;white-space:nowrap}
+.row .t{font-family:Archivo,sans-serif;font-stretch:115%;font-weight:600;font-size:clamp(17px,1.6vw,22px)}
+.row .a{color:var(--mute);font-size:14px}
+.tba{color:#5a5a5a!important;font-weight:400!important}
+.row .d{color:var(--mute);font-size:14px;white-space:nowrap;font-variant-numeric:tabular-nums}
+.pill{font-size:12px;border:1px solid var(--line);padding:4px 10px;white-space:nowrap;color:var(--mute)}
+.pill.live{background:#fff;color:#000;border-color:#fff}
+.note{font-size:13px;color:#5f5f5f;margin-top:14px}
+.cat{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:2px;background:var(--line);border:1px solid var(--line)}
+.cv{position:relative;aspect-ratio:1;background:#0a0a0a;overflow:hidden;display:block;text-decoration:none}
+.cv img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:grayscale(1) contrast(1.1);transition:filter .5s,transform .8s cubic-bezier(.2,.7,.2,1)}
+.cv:hover img,.cv:focus-visible img{filter:none;transform:scale(1.05)}
+.cv .ph{position:absolute;inset:0;display:grid;place-items:center;padding:12px;text-align:center;font-family:Archivo,sans-serif;font-stretch:120%;font-weight:700;font-size:14px;color:#555}
+.cv img+.ph{display:none}
+.cv .ov{position:absolute;inset:auto 0 0 0;padding:28px 12px 10px;background:linear-gradient(transparent,rgba(0,0,0,.9));display:flex;flex-direction:column;opacity:0;transform:translateY(8px);transition:opacity .3s,transform .3s}
+.cv:hover .ov,.cv:focus-visible .ov{opacity:1;transform:none}
+.cv .ov b{font-family:Archivo,sans-serif;font-stretch:115%;font-size:15px;line-height:1.1}
+.cv .ov i{font-style:normal;font-size:12px;color:#bbb}
+.mini{display:grid;grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:2px;margin-top:20px}
+.artist .pic img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:grayscale(1) contrast(1.15) brightness(.85);transition:filter .5s,transform .8s cubic-bezier(.2,.7,.2,1)}
+.artist:hover .pic img{filter:grayscale(0);transform:scale(1.06)}
+.artists{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:2px;background:var(--line);border:1px solid var(--line)}
+.artist{background:#000;position:relative;cursor:pointer;border:0;padding:0;color:inherit;text-align:left;font:inherit;display:flex;flex-direction:column}
+.artist .pic{aspect-ratio:1;position:relative;overflow:hidden;background:#080808}
+.artist .pic svg{position:absolute;inset:0;width:100%;height:100%;transition:transform .8s cubic-bezier(.2,.7,.2,1)}
+.artist:hover .pic svg{transform:scale(1.06)}
+.artist .nm{padding:18px 20px 20px;display:flex;justify-content:space-between;align-items:end;gap:12px}
+.artist h3{font-family:Archivo,sans-serif;font-stretch:120%;font-weight:700;font-size:clamp(20px,2vw,28px);line-height:1;margin:0;letter-spacing:-.02em}
+.artist .gn{color:var(--mute);font-size:13px;margin-top:6px}
+.artist .plus{font-size:22px;line-height:1;color:var(--mute);transition:transform .3s}
+.artist[aria-expanded=true] .plus{transform:rotate(45deg);color:#fff}
+.bio{grid-column:1/-1;background:#0a0a0a;padding:clamp(24px,4vw,48px);display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:32px}
+.bio h3{font-size:clamp(36px,5vw,72px)}
+.bio p{color:#cfcfcf;max-width:36em}
+.bio .facts div{display:flex;justify-content:space-between;gap:16px;padding:12px 0;border-bottom:1px solid var(--line);font-size:14px}
+.bio .facts span:first-child{color:var(--mute)}
+.mixes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2px;background:var(--line);border:1px solid var(--line)}
+.mix{background:#000;padding:22px;display:flex;flex-direction:column;gap:12px;min-height:290px;transition:background .3s}
+.mix:hover{background:#0b0b0b}
+.mix .top{display:flex;justify-content:space-between;font-size:13px;color:var(--mute)}
+.mix h3{font-family:Archivo,sans-serif;font-stretch:120%;font-weight:700;font-size:24px;line-height:1.05;margin:0;letter-spacing:-.02em}
+.mix .wave{height:64px;display:flex;align-items:center;gap:2px;margin-top:auto}
+.mix .wave i{flex:1;background:#3a3a3a;border-radius:1px;transition:background .3s}
+.mix:hover .wave i{background:#fff}
+.mix .meta{font-size:13px;color:var(--mute)}
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:20px}
+.filters button{min-height:40px;padding:0 16px;border:1px solid var(--line);background:#000;color:var(--mute);font:500 14px Inter,sans-serif;cursor:pointer}
+.filters button[aria-pressed=true]{background:#fff;color:#000;border-color:#fff}
+.demo{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(32px,6vw,96px);border-top:1px solid var(--line)}
+.demo h2{font-size:clamp(48px,7.5vw,120px)}
+.demo .rules{margin-top:28px;border-top:1px solid var(--line)}
+.demo .rules div{display:grid;grid-template-columns:2.4em minmax(0,1fr);padding:14px 0;border-bottom:1px solid var(--line);font-size:15px;color:#cfcfcf}
+.demo .rules b{color:var(--mute);font-weight:500;font-variant-numeric:tabular-nums}
+form{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px 16px;align-content:start}
+.f{display:flex;flex-direction:column;gap:8px}
+.f.full{grid-column:1/-1}
+label{font-size:13px;color:var(--mute)}
+input,select,textarea{background:#000;color:#fff;border:0;border-bottom:1px solid #444;padding:12px 0;font:16px Inter,sans-serif;border-radius:0;width:100%}
+textarea{min-height:120px;resize:vertical}
+select{appearance:none;background-image:linear-gradient(45deg,transparent 50%,#888 50%),linear-gradient(135deg,#888 50%,transparent 50%);background-position:calc(100% - 12px) 55%,calc(100% - 7px) 55%;background-size:5px 5px;background-repeat:no-repeat}
+input:focus,select:focus,textarea:focus{border-bottom-color:#fff;outline:none}
+.chk{display:flex;gap:10px;align-items:center;font-size:14px;color:#cfcfcf}
+.chk input{width:18px;height:18px;accent-color:#fff}
+.done{grid-column:1/-1;border:1px solid #fff;padding:24px}
+.done h3{font-family:Archivo,sans-serif;font-stretch:120%;font-size:28px;margin:0 0 8px}
+.done p{margin:0;color:#cfcfcf}
+.err{color:#fff;background:#3a0000;padding:10px 12px;font-size:14px;grid-column:1/-1}
+.cta{border-top:1px solid var(--line)}
+.cta h2{font-size:clamp(48px,10vw,168px)}
+.cgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:48px;border-top:1px solid var(--line);padding-top:24px}
+.cgrid a{text-decoration:none;display:flex;justify-content:space-between;gap:8px;padding:12px 0;border-bottom:1px solid var(--line);font-size:15px;overflow-wrap:anywhere;transition:padding .2s}
+.cgrid a:hover{padding-left:6px}
+footer{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;padding-block:28px calc(28px + env(safe-area-inset-bottom,0px));color:#5f5f5f;font-size:13px;border-top:1px solid var(--line)}
+@media(max-width:900px){.over{grid-template-columns:minmax(0,1fr)}.head{grid-template-columns:minmax(0,1fr)}.head p{justify-self:start}.rel{grid-template-columns:minmax(0,1fr)}.sleeve{position:relative;top:0;max-width:440px}.mixes{grid-template-columns:repeat(2,minmax(0,1fr))}.artists{grid-template-columns:repeat(3,minmax(0,1fr))}.cat{grid-template-columns:repeat(4,minmax(0,1fr))}.bio{grid-template-columns:minmax(0,1fr)}.demo{grid-template-columns:minmax(0,1fr)}.cgrid{grid-template-columns:repeat(2,minmax(0,1fr))}.row{grid-template-columns:3em minmax(0,1fr) auto auto}.row .a{display:none}}
+@media(max-width:600px){nav ul li:nth-child(n+4){display:none}nav ul{gap:12px;font-size:13px}.hero{min-height:700px}.row{grid-template-columns:2.6em minmax(0,1fr) auto}.row .pill{display:none}.mixes{grid-template-columns:minmax(0,1fr)}.mix{min-height:230px}.cat{grid-template-columns:repeat(3,minmax(0,1fr))}.artists{grid-template-columns:repeat(2,minmax(0,1fr))}.cv .ov{opacity:1;transform:none;padding:20px 8px 6px}.cv .ov b{font-size:12px}.cv .ov i{display:none}form{grid-template-columns:minmax(0,1fr)}.cgrid{grid-template-columns:minmax(0,1fr)}.artist .nm{padding:14px}}
+@media(prefers-reduced-motion:reduce){.marq div{animation:none}}
+</style>
+
+<nav class="pad">
+  <a class="logo" href="#top">LATE NITE</a>
+  <ul><li><a href="#releases">Releases</a></li><li><a href="#artists">Artists</a></li><li><a href="#mixes">Mixes</a></li><li><a href="#demo">Submit</a></li></ul>
+</nav>
+
+<header class="hero" id="top">
+  <canvas id="cv" aria-hidden="true"></canvas>
+  <div class="grain"></div><div class="fade"></div>
+  <div class="over pad">
+    <div>
+      <h1 class="disp"><span>LATE NITE</span><span>RECORDINGS</span></h1>
+      <p class="tag">Independent label for melodic house, techno, deep and progressive house. St. Louis, since 2020.</p>
+    </div>
+    <div class="next">
+      <div class="lbl"><span>Next release · LNR</span><span id="phase">Pre-order Jan 1</span></div>
+      <h2 class="disp">MIRAGE</h2>
+      <div class="by">Sam Hendrix</div>
+      <div class="cd" id="cd"><div><b>00</b><small>days</small></div><div><b>00</b><small>hours</small></div><div><b>00</b><small>min</small></div><div><b>00</b><small>sec</small></div></div>
+      <div class="btns">
+        <button class="btn" id="play" type="button"><span class="ic"></span><span id="playt">Start the room</span></button>
+        <a class="btn ghost" href="#demo">Submit your music</a>
+      </div>
+    </div>
+  </div>
+</header>
+
+<div class="marq" aria-hidden="true"><div id="mq"></div></div>
+
+<section id="releases" class="pad"><div class="wrap">
+  <div class="head"><h2 class="disp">RELEASES<br>2027</h2><p>Seventeen originals across the year, one new record roughly every three weeks.</p></div>
+  <div class="rel">
+    <div class="sleeve"><svg id="sl" viewBox="0 0 400 400" aria-label="Mirage cover"></svg><div class="cap"><span>LNR · MIRAGE</span><span>15.01.27</span></div></div>
+    <div><div class="list" id="list"></div><p class="note">Dates after Mirage follow the three-week rhythm; titles are announced with each pre-order.</p></div>
+  </div>
+  <div class="head" style="margin-top:clamp(64px,9vw,120px)"><h2 class="disp">CATALOGUE</h2><p><span id="relcount">69</span> releases since 2021, newest first. Every cover opens the record on Proton.</p></div>
+  <div class="cat" id="arch"></div>
+  <div class="btns" style="margin-top:20px"><button class="btn ghost" type="button" id="more">Show all releases</button></div>
+</div></section>
+
+<section id="artists" class="pad" style="padding-top:0"><div class="wrap">
+  <div class="head"><h2 class="disp">ARTISTS</h2><p>Everyone who has released on Late Nite. Tap a name for their records and where to listen.</p></div>
+  <div class="artists" id="art"></div>
+</div></section>
+
+<section id="mixes" class="pad" style="padding-top:0"><div class="wrap">
+  <div class="head"><h2 class="disp">THE LATE<br>NITE SESSION</h2><p>The label's DJ mix series: guest sets from the roster and friends, on SoundCloud and Apple Podcasts.</p></div>
+  <div class="filters" id="flt"></div>
+  <div class="mixes" id="mixg"></div>
+  <div class="btns" style="margin-top:20px"><a class="btn" href="https://soundcloud.com/lateniterec">All sessions on SoundCloud</a><a class="btn ghost" href="https://podcasts.apple.com/us/podcast/late-nite-recordings/id1530512535">Apple Podcasts</a></div>
+</div></section>
+
+<section id="demo" class="pad demo"><div>
+    <h2 class="disp">SUBMIT<br>YOUR<br>MUSIC</h2>
+    <div class="rules">
+      <div><b>01</b><span>Private SoundCloud, Dropbox or Drive link. No attachments.</span></div>
+      <div><b>02</b><span>Unreleased, original, mastered or close to it.</span></div>
+      <div><b>03</b><span>Melodic house, techno, deep or progressive.</span></div>
+      <div><b>04</b><span>We listen to everything and reply within three weeks if it fits.</span></div>
+    </div>
+    <div class="btns" style="margin-top:24px" id="proton" hidden><a class="btn" id="protonA" href="#">Upload via Proton</a></div>
+  </div>
+  <form id="df" novalidate>
+    <div class="f"><label for="d-name">Artist name</label><input id="d-name" name="artist" required autocomplete="nickname"></div>
+    <div class="f"><label for="d-email">Email</label><input id="d-email" name="email" type="email" required autocomplete="email"></div>
+    <div class="f"><label for="d-genre">Genre</label><select id="d-genre" name="genre"><option>Melodic house</option><option>Melodic techno</option><option>Deep house</option><option>Afro house</option><option>Progressive house</option><option>Tech house</option></select></div>
+    <div class="f"><label for="d-loc">City, country</label><input id="d-loc" name="location" autocomplete="address-level2"></div>
+    <div class="f full"><label for="d-link">Private link to your tracks</label><input id="d-link" name="link" type="url" required placeholder="https://soundcloud.com/..."></div>
+    <div class="f full"><label for="d-ig">Instagram or SoundCloud profile</label><input id="d-ig" name="profile"></div>
+    <div class="f full"><label for="d-msg">A few words about the record</label><textarea id="d-msg" name="message"></textarea></div>
+    <label class="chk f full" for="d-ok"><input id="d-ok" type="checkbox" required> This music is mine and unreleased.</label>
+    <div id="dmsg" class="full" hidden></div>
+    <div class="full"><button class="btn" type="submit" id="dsub">Send demo</button></div>
+  </form>
+</section>
+
+<section id="contact" class="pad cta"><div class="wrap">
+  <h2 class="disp">AFTER<br>HOURS.</h2>
+  <div class="cgrid">
+    <a href="https://instagram.com/lateniterec/">Instagram <span>↗</span></a>
+    <a href="https://soundcloud.com/lateniterec">SoundCloud <span>↗</span></a>
+    <a href="https://www.beatport.com/label/late-nite-recordings/94398">Beatport <span>↗</span></a>
+    <a href="mailto:management@lateniterecordings.com">management@lateniterecordings.com <span>↗</span></a>
+  </div>
+</div></section>
+
+<footer class="pad"><span>© 2026 Late Nite Recordings</span><span>St. Louis, Missouri</span></footer>
+
+<script>
+{
+/* ── settings: paste your Formspree endpoint here after deploy ── */
+const FORM_ENDPOINT='';
+const DEMO_EMAIL='sam@lateniterecordings.com';
+const PROTON_URL=''; /* paste the label's Proton demo link here */
+if(PROTON_URL){document.getElementById('proton').hidden=false;document.getElementById('protonA').href=PROTON_URL}
+
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let seed=11;const rnd=()=>(seed=seed*16807%2147483647)/2147483647;
+
+const g=['Melodic House','Techno','Deep House','Progressive','Afro House','After Hours'];
+const mh=g.map(x=>`${x}<i>✕</i>`).join('');document.getElementById('mq').innerHTML=mh.repeat(4);
+
+/* releases */
+const start=new Date(2027,0,15),today=new Date();
+const fmt=d=>d.toLocaleDateString('en-US',{month:'short',day:'numeric'});
+const rows=Array.from({length:17},(_,i)=>{const d=new Date(start);d.setDate(d.getDate()+i*21);return{d,t:i?'Title TBA':'Mirage',a:i?'Artist TBA':'Sam Hendrix'}});
+document.getElementById('list').innerHTML=rows.map((r,i)=>{
+  const out=r.d<=today,pre=!out&&r.d-today<14*864e5;
+  const st=out?'<span class="pill live">Out now</span>':pre?'<span class="pill live">Pre-order</span>':!i?'<span class="pill live">Next</span>':'<span class="pill">Upcoming</span>';
+  return `<div class="row"><span class="n">${String(i+1).padStart(2,'0')}</span><span class="t${i?' tba':''}">${r.t}</span><span class="a${i?' tba':''}">${r.a}</span><span class="d">${fmt(r.d)}, 2027</span>${st}</div>`}).join('');
+
+/* sleeve */
+{let s='<rect width="400" height="400" fill="#0a0a0a"/>';
+for(let r=8;r<200;r+=3.2){const o=.12+(r/200)*.5;s+=`<circle cx="200" cy="200" r="${r}" fill="none" stroke="#fff" stroke-opacity="${o.toFixed(2)}" stroke-width="${r%19<2?1.1:.5}"/>`}
+s+='<circle cx="200" cy="200" r="46" fill="#f4f4f4"/><circle cx="200" cy="200" r="4" fill="#000"/><text x="200" y="192" text-anchor="middle" font-family="Archivo" font-weight="800" font-size="13" fill="#000">MIRAGE</text><text x="200" y="216" text-anchor="middle" font-family="Inter" font-size="8" fill="#000">SAM HENDRIX · LNR001</text>';
+document.getElementById('sl').innerHTML=s}
+
+/* catalogue: releases.json (kept fresh by the daily GitHub job) + optional covers.json thumbnails */
+const BP='https://www.beatport.com',PR='https://www.protonradio.com',enc=encodeURIComponent;
+let REL=[],COV={};
+const cover=r=>COV[r.id]||`https://proton-covers.storage.googleapis.com/350/${r.img}_350.jpg`;
+const relUrl=r=>`${PR}/releases/${r.id}/${r.title.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'')}`;
+const tile=(r,i)=>`<a class="cv" href="${relUrl(r)}"><img loading="lazy" alt="" src="${cover(r)}" onerror="this.remove()"><span class="ph">${esc(r.title)}</span><span class="ov"><b>${esc(r.title)}</b><i>${esc(r.artists.join(', '))}</i></span></a>`;
+const catEl=document.getElementById('arch'),moreB=document.getElementById('more');let showAll=false;
+const renderArch=()=>{const per=innerWidth<=600?9:18;const list=showAll?REL:REL.slice(0,per);catEl.innerHTML=list.map(tile).join('');moreB.hidden=showAll||REL.length<=per;moreB.textContent=`Show all ${REL.length} releases`;document.getElementById('relcount').textContent=REL.length};
+moreB.addEventListener('click',()=>{showAll=true;renderArch()});
+
+/* artists: derived from the catalogue */
+const EXTRA={'Sam Hendrix':{SoundCloud:'https://soundcloud.com/samhendrixmusic',Instagram:'https://instagram.com/samhendrixmusic'},'Andrew Cosma':{Beatport:BP+'/artist/andrew-cosma/978476'},'Hoffmen':{Beatport:BP+'/artist/hoffmen/957369',SoundCloud:'https://soundcloud.com/hoffdiary'}};
+let artists=[];
+const buildArtists=()=>{const m=new Map();REL.forEach(r=>r.artists.forEach(a=>{if(!m.has(a))m.set(a,[]);m.get(a).push(r)}));artists=[...m].sort((a,b)=>b[1].length-a[1].length)};
+const linksFor=n=>({Proton:PR+'/search?q='+enc(n),Beatport:BP+'/search?q='+enc(n),Spotify:'https://open.spotify.com/search/'+enc(n),YouTube:'https://www.youtube.com/results?search_query='+enc(n),...(EXTRA[n]||{})});
+const artEl=document.getElementById('art');
+const drawArtists=(open)=>{let h='';const cols=innerWidth<=600?2:innerWidth<=900?3:4;
+ artists.forEach(([n,rs],i)=>{h+=`<button class="artist" type="button" data-i="${i}" aria-expanded="${open===i}"><div class="pic"><img alt="" src="${cover(rs[0])}" onerror="this.remove()"></div><div class="nm"><div><h3>${esc(n)}</h3><div class="gn">${rs.length} release${rs.length>1?'s':''}</div></div><span class="plus">+</span></div></button>`;
+  const endRow=(i+1)%cols===0||i===artists.length-1,rowStart=i-(i%cols);
+  if(endRow&&open!=null&&open>=rowStart&&open<=i){const [bn,brs]=artists[open];
+   h+=`<div class="bio"><div><h3 class="disp">${esc(bn).toUpperCase()}</h3><div class="mini">${brs.map(tile).join('')}</div></div><div class="facts">${Object.entries(linksFor(bn)).map(([k,u])=>`<div><a href="${u}" style="text-decoration:none">${k}</a><span>↗</span></div>`).join('')}</div></div>`}});
+ artEl.innerHTML=h};
+let openA=null;
+artEl.addEventListener('click',e=>{const b=e.target.closest('.artist');if(!b)return;const i=+b.dataset.i;openA=openA===i?null:i;drawArtists(openA)});
+let rz;addEventListener('resize',()=>{clearTimeout(rz);rz=setTimeout(()=>{drawArtists(openA);renderArch()},150)});
+(async()=>{try{REL=await fetch('releases.json').then(r=>r.json())}catch(_){REL=[]}
+ try{COV=await fetch('covers.json').then(r=>r.ok?r.json():{})}catch(_){COV={}}
+ buildArtists();renderArch();drawArtists(null);
+ const mir=REL.find(r=>/mirage/i.test(r.title));
+ if(mir){const sv=document.getElementById('sl');const im=new Image();im.alt='Mirage cover';im.style.cssText='position:absolute;inset:0;width:100%;height:100%;object-fit:cover';im.onload=()=>sv.replaceWith(im);im.src=cover(mir).replace('/350/','/700/').replace('_350.','_700.');im.onerror=()=>{im.onerror=null;im.src=cover(mir)}}})();
+
+/* mixes */
+/* [session, guest, year, length, date] from Apple Podcasts */
+const mixes=[['036','Sam Hendrix','2024','1h 05m','Nov 9, 2024'],['035','Mr Shark','2024','47m','Nov 9, 2024'],['034','Kasra Samverdi','2024','55m','Nov 9, 2024'],['033','Mr Shark','2024','1h 20m','May 27, 2024'],['032','Sam Hendrix','2024','1h 34m','May 27, 2024'],['031','Mr Shark & Heatiack','2023','1h 03m','Oct 15, 2023'],['030','Arsanal','2023','32m','Mar 26, 2023'],['029','Ali Hi','2023','53m','Mar 19, 2023'],['028','Mr Shark','2022','53m','Oct 12, 2022'],['027','Madjoker','2022','53m','Aug 12, 2022']].map(m=>['Session '+m[0],m[1],m[2],m[3],m[4]]);
+const cats=['All','2024','2023','2022'];let cat='All';
+const fl=document.getElementById('flt'),mg=document.getElementById('mixg');
+const drawMixes=()=>{fl.innerHTML=cats.map(c=>`<button type="button" aria-pressed="${c===cat}">${c}</button>`).join('');
+ mg.innerHTML=mixes.filter(m=>cat==='All'||m[2]===cat).map((m,k)=>{seed=13+k*7+m[0].length;const bars=Array.from({length:56},(_,i)=>`<i style="height:${Math.round((Math.sin(i/56*Math.PI)*.6+.3)*(.45+rnd()*.55)*100)}%"></i>`).join('');
+ return `<a class="mix" style="text-decoration:none" href="https://podcasts.apple.com/us/podcast/late-nite-recordings/id1530512535"><div class="top"><span>The Late Nite Session</span><span>${m[4]}</span></div><h3>${m[0]}</h3><div class="meta">${esc(m[1])} · ${m[3]}</div><div class="wave">${bars}</div></a>`}).join('')};
+fl.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;cat=b.textContent;drawMixes()});drawMixes();
+
+/* demo form */
+const df=document.getElementById('df'),dm=document.getElementById('dmsg');
+df.addEventListener('submit',async e=>{e.preventDefault();
+ const req=['d-name','d-email','d-link','d-ok'].map(id=>document.getElementById(id));
+ const bad=req.find(x=>x.type==='checkbox'?!x.checked:!x.checkValidity()||!x.value.trim());
+ if(bad){dm.hidden=false;dm.className='err';dm.textContent=bad.type==='checkbox'?'Please confirm the music is yours and unreleased.':'Please check: '+bad.previousElementSibling.textContent.toLowerCase()+'.';bad.focus();return}
+ const data=Object.fromEntries(new FormData(df));
+ const sb=document.getElementById('dsub');sb.disabled=true;sb.textContent='Sending…';
+ let ok=false;
+ if(FORM_ENDPOINT){try{const r=await fetch(FORM_ENDPOINT,{method:'POST',headers:{'Accept':'application/json','Content-Type':'application/json'},body:JSON.stringify({...data,_subject:'Demo: '+data.artist})});ok=r.ok}catch(_){ok=false}}
+ if(ok){df.innerHTML=`<div class="done"><h3>Received.</h3><p>Thanks, ${esc(data.artist)}. Your demo is in the inbox. If it fits the label, we will be in touch within three weeks.</p></div>`;return}
+ sb.disabled=false;sb.textContent='Send demo';dm.hidden=false;dm.className='done';
+ dm.innerHTML=`<h3>Almost there.</h3><p>Online submissions open soon. Until then, send your link to <b>${DEMO_EMAIL}</b> with the subject “Demo: ${esc(data.artist)}”.</p>`});
+
+/* countdown */
+const pre=new Date(2027,0,1),rel=new Date(2027,0,15);
+const cells=[...document.querySelectorAll('#cd b')],ph=document.getElementById('phase');
+const tick=()=>{const n=new Date(),tgt=n<pre?pre:rel;ph.textContent=n<pre?'Pre-order opens Jan 1':n<rel?'Out Jan 15 · pre-order live':'Out now';
+ const s=Math.max(0,Math.floor((tgt-n)/1000)),v=[Math.floor(s/86400),Math.floor(s%86400/3600),Math.floor(s%3600/60),s%60];
+ cells.forEach((c,i)=>c.textContent=String(v[i]).padStart(2,'0'))};tick();setInterval(tick,1000);
+
+/* audio: synthesized 122 bpm loop */
+let ac=null,an=null,fd=null,playing=false,timer=null,step=0,nextT=0,nb=null;
+const sp=60/122/4,hz=m=>440*2**((m-69)/12);
+const kick=t=>{const o=ac.createOscillator(),q=ac.createGain();o.frequency.setValueAtTime(140,t);o.frequency.exponentialRampToValueAtTime(42,t+.14);q.gain.setValueAtTime(1,t);q.gain.exponentialRampToValueAtTime(.001,t+.42);o.connect(q).connect(an);o.start(t);o.stop(t+.45)};
+const hat=(t,v)=>{const s=ac.createBufferSource();s.buffer=nb;const f=ac.createBiquadFilter();f.type='highpass';f.frequency.value=8000;const q=ac.createGain();q.gain.setValueAtTime(v,t);q.gain.exponentialRampToValueAtTime(.001,t+.05);s.connect(f).connect(q).connect(an);s.start(t);s.stop(t+.06)};
+const notes=[45,45,48,52,45,43,47,50];
+const bass=(t,m)=>{const o=ac.createOscillator(),f=ac.createBiquadFilter(),q=ac.createGain();o.type='sawtooth';o.frequency.value=hz(m);f.type='lowpass';f.frequency.setValueAtTime(900,t);f.frequency.exponentialRampToValueAtTime(160,t+.18);f.Q.value=8;q.gain.setValueAtTime(.22,t);q.gain.exponentialRampToValueAtTime(.001,t+.2);o.connect(f).connect(q).connect(an);o.start(t);o.stop(t+.22)};
+const pad=t=>[57,60,64,67].forEach(m=>{const o=ac.createOscillator(),q=ac.createGain();o.type='triangle';o.frequency.value=hz(m);q.gain.setValueAtTime(0,t);q.gain.linearRampToValueAtTime(.035,t+1.2);q.gain.linearRampToValueAtTime(0,t+sp*64);o.connect(q).connect(an);o.start(t);o.stop(t+sp*64+.1)});
+const sched=()=>{while(nextT<ac.currentTime+.12){const s=step%16;if(s%4===0)kick(nextT);if(s%4===2)hat(nextT,.35);else if(s%2)hat(nextT,.1);if([2,6,10,15].includes(s))bass(nextT,notes[(step>>4)%8]);if(step%64===0)pad(nextT);nextT+=sp;step++}};
+const btn=document.getElementById('play'),bt=document.getElementById('playt');
+btn.addEventListener('click',async()=>{try{
+ if(!ac){ac=new (window.AudioContext||window.webkitAudioContext)();an=ac.createAnalyser();an.fftSize=256;const m=ac.createGain();m.gain.value=.7;an.connect(m).connect(ac.destination);fd=new Uint8Array(an.frequencyBinCount);nb=ac.createBuffer(1,ac.sampleRate*.1,ac.sampleRate);const d=nb.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1}
+ if(playing){clearInterval(timer);await ac.suspend();playing=false;btn.classList.remove('on');bt.textContent='Start the room';return}
+ await ac.resume();nextT=ac.currentTime+.05;timer=setInterval(sched,25);playing=true;btn.classList.add('on');bt.textContent='Stop';
+}catch(_){bt.textContent='Audio unavailable'}});
+
+/* hero canvas */
+const cv=document.getElementById('cv'),cx=cv.getContext('2d');
+const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+let W=0,H=0;
+const size=()=>{const dpr=Math.min(devicePixelRatio||1,2);W=cv.clientWidth;H=cv.clientHeight;cv.width=W*dpr;cv.height=H*dpr;cx.setTransform(dpr,0,0,dpr,0,0)};
+const ro=new ResizeObserver(()=>{size();if(still)frame(0)});ro.observe(cv);size();
+let mx=.5,my=.5,lvl=0,low=0;
+addEventListener('pointermove',e=>{mx=e.clientX/innerWidth;my=e.clientY/innerHeight});
+function frame(ts){const t=ts/1000;
+ if(playing&&an){an.getByteFrequencyData(fd);let a=0,b=0;for(let i=0;i<4;i++)a+=fd[i];for(let i=8;i<60;i++)b+=fd[i];low+=(a/1020-low)*.35;lvl+=(b/(52*255)-lvl)*.2}else{low*=.94;lvl*=.94}
+ cx.fillStyle='#000';cx.fillRect(0,0,W,H);
+ const ox=W*(W>900?.66:.5)+(mx-.5)*40,oy=H*(W>900?.42:.3)+(my-.5)*30,R=Math.max(W,H)*.75,n=W<600?46:70;
+ cx.lineWidth=1;
+ for(let k=1;k<=n;k++){const r=k/n*R*(1+low*.08),a=1-k/n;
+  cx.strokeStyle=`rgba(255,255,255,${(.05+a*.55*(1+lvl)).toFixed(3)})`;cx.beginPath();
+  for(let j=0;j<=120;j++){const th=j/120*Math.PI*2,w=Math.sin(th*3+t*.6+k*.15)*6+Math.sin(th*5-t*.4+k*.07)*4+Math.sin(th*2+k*.3)*low*28*a,rr=r+w*(1+k/n);
+   const x=ox+Math.cos(th)*rr,y=oy+Math.sin(th)*rr*.86;j?cx.lineTo(x,y):cx.moveTo(x,y)}
+  cx.stroke()}
+ const gr=cx.createRadialGradient(ox,oy,0,ox,oy,R*.22*(1+low*.5));gr.addColorStop(0,`rgba(255,255,255,${(.18+low*.5).toFixed(3)})`);gr.addColorStop(1,'rgba(255,255,255,0)');cx.fillStyle=gr;cx.fillRect(0,0,W,H);
+ if(!still)requestAnimationFrame(frame)}
+still?frame(0):requestAnimationFrame(frame);
+}
+</script>

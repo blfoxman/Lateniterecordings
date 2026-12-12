@@ -1,0 +1,28 @@
+name: Sync releases from Proton
+
+on:
+  schedule:
+    - cron: '17 11 * * *'   # every day, about 5am St. Louis time
+  workflow_dispatch: {}     # "Run workflow" button for a manual check
+
+permissions:
+  contents: write
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - run: npm i playwright@1.47.2 && npx playwright install --with-deps chromium
+      - run: node scripts/sync-proton.mjs
+      - name: Commit if anything changed
+        run: |
+          if git diff --quiet releases.json; then echo "Nothing new"; exit 0; fi
+          git config user.name "lnr-bot"
+          git config user.email "actions@github.com"
+          git add releases.json
+          git commit -m "New release from Proton"
+          git push
