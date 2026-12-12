@@ -30,7 +30,7 @@ const feed = `<?xml version="1.0" encoding="UTF-8"?>
   <description>Late Nite Radio is the half-hour DJ show from Late Nite Recordings, St. Louis: melodic house, techno and deep house from the label's artists and guests.</description>
   <itunes:summary>Half-hour DJ sets from Late Nite Recordings and guests: melodic house, techno and deep house.</itunes:summary>
   <itunes:author>Late Nite Recordings</itunes:author>
-  <itunes:owner><itunes:name>Late Nite Recordings</itunes:name><itunes:email>management@lateniterecordings.com</itunes:email></itunes:owner>
+  <itunes:owner><itunes:name>Late Nite Recordings</itunes:name><itunes:email>support@lateniterecordings.com</itunes:email></itunes:owner>
   <itunes:image href="${SITE}/podcast-cover.jpg"/>
   <image><url>${SITE}/podcast-cover.jpg</url><title>Late Nite Radio</title><link>${SITE}/</link></image>
   <itunes:category text="Music"/>
