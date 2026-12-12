@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:itunes="http://www.itunes.com/dtds/podcast-1.0.dtd" xmlns:atom="http://www.w3.org/2005/Atom">
+<channel>
+  <atom:link href="https://lateniterecordings.com/podcast.xml" rel="self" type="application/rss+xml"/>
+  <title>The Late Nite Session</title>
+  <link>https://lateniterecordings.com/</link>
+  <language>en</language>
+  <copyright>Late Nite Recordings</copyright>
+  <description>The Late Nite Session is the DJ mix series from Late Nite Recordings, St. Louis: melodic house, techno and deep house from the label's artists and friends.</description>
+  <itunes:summary>The DJ mix series from Late Nite Recordings: melodic house, techno and deep house.</itunes:summary>
+  <itunes:author>Late Nite Recordings</itunes:author>
+  <itunes:owner><itunes:name>Late Nite Recordings</itunes:name><itunes:email>management@lateniterecordings.com</itunes:email></itunes:owner>
+  <itunes:image href="https://lateniterecordings.com/podcast-cover.jpg"/>
+  <image><url>https://lateniterecordings.com/podcast-cover.jpg</url><title>The Late Nite Session</title><link>https://lateniterecordings.com/</link></image>
+  <itunes:category text="Music"/>
+  <itunes:explicit>false</itunes:explicit>
+  <itunes:type>episodic</itunes:type>
+  <lastBuildDate>Sat, 12 Dec 2026 06:55:54 GMT</lastBuildDate>
+
+</channel>
+</rss>
