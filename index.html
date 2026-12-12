@@ -152,10 +152,17 @@ footer{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;paddin
 .artist .nm{padding:14px 18px 20px}
 .artist h3{font-family:Inter,sans-serif;font-stretch:100%;font-weight:700;font-size:17px;letter-spacing:0}
 .artist .sp{left:50%;top:auto;bottom:10%;transform:translateX(-50%)}
+
+nav .logo{display:flex;align-items:center;gap:12px}
+nav .logo img{height:38px;width:auto}
+@media(max-width:600px){nav .logo span{display:none}}
+footer{align-items:center}
+.flogo{height:64px;width:auto;opacity:.9}
+.cta h2{display:flex;align-items:center;gap:clamp(16px,3vw,48px)}
 </style>
 
 <nav class="pad">
-  <a class="logo" href="#top">LATE NITE</a>
+  <a class="logo" href="#top" aria-label="Late Nite Recordings"><img src="logo.png" alt=""><span>LATE NITE</span></a>
   <ul><li><a href="#releases">Releases</a></li><li><a href="#artists">Artists</a></li><li><a href="#mixes">Mixes</a></li><li><a href="#demo">Submit</a></li></ul>
 </nav>
 
@@ -239,7 +246,7 @@ footer{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;paddin
   </div>
 </div></section>
 
-<footer class="pad"><span>© 2026 Late Nite Recordings</span><span>St. Louis, Missouri</span></footer>
+<footer class="pad"><img class="flogo" src="logo.png" alt="Late Nite Recordings"><span>© 2026 Late Nite Recordings</span><span>St. Louis, Missouri</span></footer>
 
 <script>
 {
