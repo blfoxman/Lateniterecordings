@@ -29,7 +29,8 @@ nav ul a:hover{opacity:1}
 .grain{position:absolute;inset:-50%;opacity:.07;pointer-events:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.9' numOctaves='3'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
 .fade{position:absolute;inset:auto 0 0 0;height:50%;background:linear-gradient(transparent,#000);pointer-events:none}
 .over{position:absolute;inset:auto 0 0 0;padding-bottom:clamp(24px,5vh,56px);display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:32px;align-items:end}
-.hero h1{font-size:clamp(50px,10.5vw,170px)}
+.hero h1{font-size:clamp(44px,6.6vw,140px)}
+@media(max-width:900px){.hero h1{font-size:min(11.5vw,96px)}}
 .hero h1 span{display:block}
 .tag{color:var(--mute);margin:18px 0 0;font-size:15px;max-width:34em}
 .next{border-top:1px solid #fff;padding-top:14px}
