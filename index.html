@@ -417,7 +417,7 @@ const drawArtists=(open)=>{let h='';const cols=innerWidth<=600?2:innerWidth<=900
 let openA=null;
 artEl.addEventListener('click',e=>{const t=e.target.closest('.nm');if(!t)return;const b=t.closest('.artist');const i=+b.dataset.i;openA=openA===i?null:i;drawArtists(openA)});
 let rz;addEventListener('resize',()=>{clearTimeout(rz);rz=setTimeout(()=>{drawArtists(openA);renderArch()},150)});
-(async()=>{try{REL=await fetch('releases.json').then(r=>r.json())}catch(_){REL=[]}
+(async()=>{try{REL=await fetch('releases.json?d='+new Date().toISOString().slice(0,13)).then(r=>r.json())}catch(_){REL=[]}
  try{COV=await fetch('covers.json').then(r=>r.ok?r.json():{})}catch(_){COV={}}
  buildArtists();renderArch();drawArtists(null);
  const mir=REL.find(r=>/mirage/i.test(r.title));
@@ -496,7 +496,7 @@ still?frame(0):requestAnimationFrame(frame);
 
 /* Late Nite Radio: episodes from podcast.xml (built daily from SoundCloud) */
 {const pl=document.getElementById('radp'),ls=document.getElementById('radl');const W=u=>'https://w.soundcloud.com/player/?url='+encodeURIComponent(u)+'&color=%23111111&auto_play=false&hide_related=true&show_comments=false&show_user=true&show_reposts=false&show_teaser=false&visual=false';
- fetch('podcast.xml').then(r=>r.text()).then(t=>{const x=new DOMParser().parseFromString(t,'text/xml');const eps=[...x.querySelectorAll('item')].map(i=>({t:i.querySelector('title')?.textContent||'',u:i.querySelector('link')?.textContent||'',d:new Date(i.querySelector('pubDate')?.textContent||''),dur:(i.getElementsByTagName('itunes:duration')[0]?.textContent||'').replace(/^00:/,'')})).filter(e=>e.u);
+ fetch('podcast.xml?d='+new Date().toISOString().slice(0,13)).then(r=>r.text()).then(t=>{const x=new DOMParser().parseFromString(t,'text/xml');const eps=[...x.querySelectorAll('item')].map(i=>({t:i.querySelector('title')?.textContent||'',u:i.querySelector('link')?.textContent||'',d:new Date(i.querySelector('pubDate')?.textContent||''),dur:(i.getElementsByTagName('itunes:duration')[0]?.textContent||'').replace(/^00:/,'')})).filter(e=>e.u);
   if(!eps.length){ls.innerHTML='<p class="note">First episode coming soon.</p>';pl.hidden=true;return}
   const draw=c=>{ls.innerHTML=eps.map((e,i)=>`<div class="row${i===c?' cur':''}" data-i="${i}"><span class="n">${(e.t.match(/radio\W*(\d{3})/i)||[])[1]||''}</span><span class="t">${esc(e.t.replace(/^late nite radio\W*\d{3}\s*/i,'').replace(/^by\s*/i,'by '))||esc(e.t)}</span><span class="a">${esc(e.dur)}</span><span class="d">${isNaN(e.d)?'':e.d.toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric'})}</span><span class="pill">${i===c?'Playing':'Play'}</span></div>`).join('')};
   pl.src=W(eps[0].u);draw(0);ls.addEventListener('click',ev=>{const r=ev.target.closest('.row');if(!r)return;const i=+r.dataset.i;pl.src=W(eps[i].u);draw(i)})}).catch(()=>{ls.innerHTML='<p class="note">Episodes are on SoundCloud.</p>'})}
@@ -515,7 +515,7 @@ document.querySelectorAll('nav ul a,a[href="#demo"],a[href="#releases"]').forEac
  const el=k==='releases'?document.getElementById('releases').querySelectorAll('.head')[1]:document.getElementById(k);el.scrollIntoView({behavior:'smooth',block:'start'})}));
 
 /* Now Playing: latest release, refreshed daily from SoundCloud */
-fetch('latest.json').then(r=>r.json()).then(l=>{if(!l.url)return;const f=document.getElementById('nowp');const u='https://w.soundcloud.com/player/?url='+encodeURIComponent(l.url)+'&color=%23111111&auto_play=false&hide_related=true&show_comments=false&show_user=true&show_reposts=false&show_teaser=false&visual=true';if(f&&f.src!==u)f.src=u;document.getElementById('nowt').textContent=l.title.replace(/\s*\[Late Nite Recordings\]/i,'')}).catch(()=>{});
+fetch('latest.json?d='+new Date().toISOString().slice(0,13)).then(r=>r.json()).then(l=>{if(!l.url)return;const f=document.getElementById('nowp');const u='https://w.soundcloud.com/player/?url='+encodeURIComponent(l.url)+'&color=%23111111&auto_play=false&hide_related=true&show_comments=false&show_user=true&show_reposts=false&show_teaser=false&visual=true';if(f&&f.src!==u)f.src=u;document.getElementById('nowt').textContent=l.title.replace(/\s*\[Late Nite Recordings\]/i,'')}).catch(()=>{});
 
 /* 3D motion */
 {const still3d=matchMedia('(prefers-reduced-motion: reduce)').matches;const fine=matchMedia('(pointer:fine)').matches;
