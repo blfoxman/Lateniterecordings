@@ -24,9 +24,9 @@ jobs:
       - run: node scripts/build-podcast.mjs
       - name: Commit if anything changed
         run: |
-          if git diff --quiet releases.json podcast.xml; then echo "Nothing new"; exit 0; fi
+          git add releases.json podcast.xml
+          if git diff --cached --quiet; then echo "Nothing new"; exit 0; fi
           git config user.name "lnr-bot"
           git config user.email "actions@github.com"
-          git add releases.json podcast.xml
           git commit -m "Daily sync"
           git push
