@@ -270,7 +270,7 @@ button.cv{border:0;padding:0;cursor:pointer;font:inherit;color:inherit;text-alig
       <div class="by">Sam Hendrix</div>
       <div class="cd" id="cd"><div><b>00</b><small>days</small></div><div><b>00</b><small>hours</small></div><div><b>00</b><small>min</small></div><div><b>00</b><small>sec</small></div></div>
       <div class="btns">
-        <button class="btn" id="play" type="button"><span class="ic"></span><span id="playt">Start the room</span></button>
+        <button class="btn" id="play" type="button"><span class="ic"></span><span id="playt">Play Mirage</span></button>
         <a class="btn ghost" href="#demo">Submit your music</a>
       </div>
     </div>
@@ -446,16 +446,18 @@ const pad=t=>[57,60,64,67].forEach(m=>{const o=ac.createOscillator(),q=ac.create
 const sched=()=>{while(nextT<ac.currentTime+.12){const s=step%16;if(s%4===0)kick(nextT);if(s%4===2)hat(nextT,.35);else if(s%2)hat(nextT,.1);if([2,6,10,15].includes(s))bass(nextT,notes[(step>>4)%8]);if(step%64===0)pad(nextT);nextT+=sp;step++}};
 const ROOM_TRACK='room.mp3';let roomOK=null,roomEl=null;
 const btn=document.getElementById('play'),bt=document.getElementById('playt');
-btn.addEventListener('click',async()=>{try{
- if(!ac){ac=new (window.AudioContext||window.webkitAudioContext)();an=ac.createAnalyser();an.fftSize=256;const m=ac.createGain();m.gain.value=.7;an.connect(m).connect(ac.destination);fd=new Uint8Array(an.frequencyBinCount);nb=ac.createBuffer(1,ac.sampleRate*.1,ac.sampleRate);const d=nb.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1}
- if(playing){clearInterval(timer);if(roomEl)roomEl.pause();await ac.suspend();playing=false;btn.classList.remove('on');bt.textContent='Start the room';return}
- await ac.resume();
- /* your own track: room.mp3 next to the page plays first; the synth loop is only a fallback */
+const initAudio=()=>{if(ac)return;ac=new (window.AudioContext||window.webkitAudioContext)();an=ac.createAnalyser();an.fftSize=256;const m=ac.createGain();m.gain.value=.7;an.connect(m).connect(ac.destination);fd=new Uint8Array(an.frequencyBinCount);nb=ac.createBuffer(1,ac.sampleRate*.1,ac.sampleRate);const d=nb.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1};
+const stopAudio=async()=>{clearInterval(timer);if(roomEl)roomEl.pause();if(ac)await ac.suspend();playing=false;btn.classList.remove('on');bt.textContent='Play Mirage'};
+const startAudio=async()=>{initAudio();await Promise.race([ac.resume(),new Promise(r=>setTimeout(r,400))]);if(ac.state!=='running')throw new Error('blocked');
  if(roomOK===null){try{roomOK=(await fetch(ROOM_TRACK,{method:'HEAD'})).ok}catch(_){roomOK=false}}
- if(roomOK){if(!roomEl){roomEl=new Audio(ROOM_TRACK);roomEl.loop=true;roomEl.crossOrigin='anonymous';ac.createMediaElementSource(roomEl).connect(an)}await roomEl.play();timer=null}
+ if(roomOK){if(!roomEl){roomEl=new Audio(ROOM_TRACK);roomEl.loop=true;roomEl.crossOrigin='anonymous';ac.createMediaElementSource(roomEl).connect(an)}await roomEl.play()}
  else{nextT=ac.currentTime+.05;timer=setInterval(sched,25)}
- playing=true;btn.classList.add('on');bt.textContent='Stop';
-}catch(_){bt.textContent='Audio unavailable'}});
+ playing=true;btn.classList.add('on');bt.textContent='Pause'};
+let userPaused=false;
+btn.addEventListener('click',async e=>{e.stopPropagation();try{if(playing){userPaused=true;await stopAudio()}else{userPaused=false;await startAudio()}}catch(_){bt.textContent='Tap to play'}});
+/* autoplay: start on load if the browser allows it, otherwise on the visitor's first tap or key */
+{const arm=()=>{const go=async e=>{if(e&&e.target&&e.target.closest&&e.target.closest('#play')){off();return}off();if(playing||userPaused)return;try{await startAudio()}catch(_){}};const evs=['pointerdown','keydown','touchstart'];const off=()=>evs.forEach(ev=>removeEventListener(ev,go,true));evs.forEach(ev=>addEventListener(ev,go,{capture:true,once:true}))};
+ (async()=>{try{await startAudio()}catch(_){if(ac&&ac.state!=='running')try{await ac.suspend()}catch(e){};arm()}})();}
 
 /* hero canvas */
 const cv=document.getElementById('cv'),cx=cv.getContext('2d');
