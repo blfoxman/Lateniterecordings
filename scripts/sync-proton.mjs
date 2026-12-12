@@ -50,6 +50,8 @@ for (const r of fresh) {
     await page.waitForTimeout(2500);
     const d = (await page.evaluate(() => document.body.innerText)).match(/\d{4}-\d{2}-\d{2}/);
     if (d) r.date = d[0];
+    const hi = await page.evaluate(() => { const m = document.documentElement.innerHTML.match(/proton-covers\.storage\.googleapis\.com\/700\/(\d+_\d+)_700\.jpg/); return m && m[1]; });
+    if (hi) r.hi = hi;
   } catch (e) { /* keep going without a date */ }
 }
 // latest SoundCloud release for the site's Now Playing player
