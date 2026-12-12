@@ -42,12 +42,19 @@ const found = await page.evaluate(() => {
     return { id, img: file, title: lines[0] || '', artists: (lines[1] || '').split(',').map(s => s.trim()).filter(Boolean) };
   });
 });
-await browser.close();
-
 const fresh = found.filter(r => r.id && r.title && !known.has(r.id));
+// release date from each new release's own page
+for (const r of fresh) {
+  try {
+    await page.goto(`https://www.protonradio.com/releases/${r.id}/x`, { waitUntil: 'networkidle', timeout: 60000 });
+    await page.waitForTimeout(2500);
+    const d = (await page.evaluate(() => document.body.innerText)).match(/\d{4}-\d{2}-\d{2}/);
+    if (d) r.date = d[0];
+  } catch (e) { /* keep going without a date */ }
+}
+await browser.close();
 if (!fresh.length) { console.log('No new releases.'); process.exit(0); }
-
 const today = new Date().toISOString().slice(0, 10);
-fresh.forEach(r => (r.added = today));
+fresh.forEach(r => { r.added = today; if (!r.date) r.date = today; });
 fs.writeFileSync(FILE, JSON.stringify([...fresh, ...existing], null, 0).replace(/},{/g, '},\n{') + '\n');
 console.log('Added:', fresh.map(r => `${r.artists.join(', ')} - ${r.title}`).join('; '));

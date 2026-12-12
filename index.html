@@ -182,6 +182,17 @@ footer{align-items:center}
 button.mix{border:0;color:inherit;font:inherit;text-align:left;cursor:pointer;width:100%}
 .mix .mplay{font-size:13px;font-weight:600;margin-top:4px}
 .mix.on{background:#111}.mix.on .wave i{background:#fff}
+
+button.cv{border:0;padding:0;cursor:pointer;font:inherit;color:inherit;text-align:left}
+.cv .dt{position:absolute;left:8px;top:8px;font-size:11px;font-weight:600;background:rgba(0,0,0,.72);color:#fff;padding:3px 7px;letter-spacing:.01em;backdrop-filter:blur(4px)}
+.cv.sel img{filter:none}
+.cv.sel{outline:2px solid #fff;outline-offset:-2px}
+.rdet{grid-column:1/-1;background:#0a0a0a;display:grid;grid-template-columns:minmax(0,320px) minmax(0,1fr);gap:clamp(20px,4vw,48px);padding:clamp(20px,3vw,40px);align-items:start}
+.rdet>img{width:100%;aspect-ratio:1;object-fit:cover}
+.rdet h3{font-size:clamp(32px,4.5vw,64px);margin:10px 0 6px}
+.rdet .ra{color:#bbb;margin:0 0 18px}
+.rdet .facts div{display:flex;justify-content:space-between;padding:12px 0;border-bottom:1px solid var(--line);font-size:15px}
+@media(max-width:600px){.rdet{grid-template-columns:minmax(0,1fr)}.rdet>img{max-width:260px}.cv .dt{font-size:10px;left:5px;top:5px;padding:2px 5px}}
 </style>
 
 <nav class="pad">
@@ -217,12 +228,12 @@ button.mix{border:0;color:inherit;font:inherit;text-align:left;cursor:pointer;wi
 </div></section>
 
 <section id="releases" class="pad"><div class="wrap">
-  <div class="head"><h2 class="disp">RELEASES<br>2027</h2><p>Seventeen Sam Hendrix originals across 2027, a new record every three weeks.</p></div>
+  <div class="head"><h2 class="disp">UPCOMING<br>2027</h2><p>Seventeen Sam Hendrix originals across 2027, a new record every three weeks.</p></div>
   <div class="rel">
     <div class="sleeve"><svg id="sl" viewBox="0 0 400 400" aria-label="Mirage cover"></svg><div class="cap"><span>LNR · MIRAGE</span><span>15.01.27</span></div></div>
     <div><div class="list" id="list"></div><p class="note">Pre-orders open two weeks before each release, on Proton, Beatport and the stores.</p></div>
   </div>
-  <div class="head" style="margin-top:clamp(64px,9vw,120px)"><h2 class="disp">CATALOGUE</h2><p><span id="relcount">69</span> releases since 2021, newest first. Every cover opens the record on Proton.</p></div>
+  <div class="head" style="margin-top:clamp(64px,9vw,120px)"><h2 class="disp">RELEASES</h2><p><span id="relcount">69</span> releases since 2021, newest first. Tap a cover for the details and where to listen.</p></div>
   <div class="cat" id="arch"></div>
   <div class="btns" style="margin-top:20px"><button class="btn ghost" type="button" id="more">Show all releases</button></div>
 </div></section>
@@ -306,9 +317,17 @@ const BP='https://www.beatport.com',PR='https://www.protonradio.com',enc=encodeU
 let REL=[],COV={};
 const cover=r=>COV[r.id]||`https://proton-covers.storage.googleapis.com/350/${r.img}_350.jpg`;
 const relUrl=r=>`${PR}/releases/${r.id}/${r.title.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'')}`;
-const tile=(r,i)=>`<a class="cv" href="${relUrl(r)}"><img loading="lazy" alt="" src="${cover(r)}" onerror="this.remove()"><span class="ph">${esc(r.title)}</span><span class="ov"><b>${esc(r.title)}</b><i>${esc(r.artists.join(', '))}</i></span></a>`;
+const rdate=r=>r.date?new Date(r.date+'T12:00:00').toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric'}):'';
+const badge=r=>r.date?`<span class="dt">${rdate(r)}</span>`:'';
+const tile=(r,i)=>`<a class="cv" href="${relUrl(r)}"><img loading="lazy" alt="" src="${cover(r)}" onerror="this.remove()"><span class="ph">${esc(r.title)}</span>${badge(r)}<span class="ov"><b>${esc(r.title)}</b><i>${esc(r.artists.join(', '))}</i></span></a>`;
 const catEl=document.getElementById('arch'),moreB=document.getElementById('more');let showAll=false;
-const renderArch=()=>{const per=innerWidth<=600?9:18;const list=showAll?REL:REL.slice(0,per);catEl.innerHTML=list.map(tile).join('');moreB.hidden=showAll||REL.length<=per;moreB.textContent=`Show all ${REL.length} releases`;document.getElementById('relcount').textContent=REL.length};
+let openR=null;
+const rtile=(r,i)=>`<button type="button" class="cv${openR===i?' sel':''}" data-i="${i}" aria-expanded="${openR===i}"><img loading="lazy" alt="" src="${cover(r)}" onerror="this.remove()"><span class="ph">${esc(r.title)}</span>${badge(r)}<span class="ov"><b>${esc(r.title)}</b><i>${esc(r.artists.join(', '))}</i></span></button>`;
+const rdetail=r=>{const q=enc(r.artists[0]+' '+r.title);return `<div class="rdet"><img alt="" src="${cover(r).replace('/350/','/700/').replace('_350.','_700.')}" onerror="this.src='${cover(r)}'"><div><div class="lbl"><span>${rdate(r)||'Late Nite Recordings'}</span></div><h3 class="disp">${esc(r.title).toUpperCase()}</h3><p class="ra">${esc(r.artists.join(', '))}</p><div class="facts">${[['Proton',relUrl(r)],['Beatport',BP+'/search?q='+q],['Spotify','https://open.spotify.com/search/'+q],['YouTube','https://www.youtube.com/results?search_query='+q]].map(([k,u])=>`<div><a href="${u}" style="text-decoration:none">${k}</a><span>↗</span></div>`).join('')}</div></div></div>`};
+const renderArch=()=>{const per=innerWidth<=600?9:18;const list=showAll?REL:REL.slice(0,per);const cols=innerWidth<=600?3:innerWidth<=900?4:6;let h='';
+ list.forEach((r,i)=>{h+=rtile(r,i);const end=(i+1)%cols===0||i===list.length-1,st=i-(i%cols);if(end&&openR!=null&&openR>=st&&openR<=i)h+=rdetail(list[openR])});
+ catEl.innerHTML=h;moreB.hidden=showAll||REL.length<=per;moreB.textContent=`Show all ${REL.length} releases`;document.getElementById('relcount').textContent=REL.length};
+catEl.addEventListener('click',e=>{const b=e.target.closest('button.cv');if(!b)return;const i=+b.dataset.i;openR=openR===i?null:i;renderArch()});
 moreB.addEventListener('click',()=>{showAll=true;renderArch()});
 
 /* artists: derived from the catalogue */
