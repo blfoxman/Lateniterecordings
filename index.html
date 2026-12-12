@@ -201,10 +201,10 @@ footer{align-items:center}
 </div></section>
 
 <section id="releases" class="pad"><div class="wrap">
-  <div class="head"><h2 class="disp">RELEASES<br>2027</h2><p>Seventeen originals across the year, one new record roughly every three weeks.</p></div>
+  <div class="head"><h2 class="disp">RELEASES<br>2027</h2><p>Seventeen Sam Hendrix originals across 2027, a new record every three weeks.</p></div>
   <div class="rel">
     <div class="sleeve"><svg id="sl" viewBox="0 0 400 400" aria-label="Mirage cover"></svg><div class="cap"><span>LNR · MIRAGE</span><span>15.01.27</span></div></div>
-    <div><div class="list" id="list"></div><p class="note">Dates after Mirage follow the three-week rhythm; titles are announced with each pre-order.</p></div>
+    <div><div class="list" id="list"></div><p class="note">Pre-orders open two weeks before each release, on Proton, Beatport and the stores.</p></div>
   </div>
   <div class="head" style="margin-top:clamp(64px,9vw,120px)"><h2 class="disp">CATALOGUE</h2><p><span id="relcount">69</span> releases since 2021, newest first. Every cover opens the record on Proton.</p></div>
   <div class="cat" id="arch"></div>
@@ -276,11 +276,15 @@ const mh=g.map(x=>`${x}<i>✕</i>`).join('');document.getElementById('mq').inner
 /* releases */
 const start=new Date(2027,0,15),today=new Date();
 const fmt=d=>d.toLocaleDateString('en-US',{month:'short',day:'numeric'});
-const rows=Array.from({length:17},(_,i)=>{const d=new Date(start);d.setDate(d.getDate()+i*21);return{d,t:i?'Title TBA':'Mirage',a:i?'Artist TBA':'Sam Hendrix'}});
+/* 2027 calendar: [title, pre-order month-day, release month-day] — all Sam Hendrix */
+const CAL=[['Mirage','01-01','01-15'],['Punch','01-22','02-05'],['Closer Than The Silence','02-12','02-26'],['Fracture','03-05','03-19'],['Impulse','03-26','04-09'],['Veil','04-16','04-30'],['Resurgence','05-07','05-21'],['Gravity','05-28','06-11'],['Tidal','06-18','07-02'],['Vortex','07-09','07-23'],['Refraction','07-30','08-13'],['Afterglow','08-20','09-03'],['Echo','09-10','09-24'],['Phase Shift','10-01','10-15'],['Eclipse','10-22','11-05'],['Reverie','11-12','11-26'],['Ascension','12-03','12-17']];
+const dt=md=>{const [m,d]=md.split('-').map(Number);return new Date(2027,m-1,d)};
+const rows=CAL.map(([t,p,r])=>({t,a:'Sam Hendrix',p:dt(p),d:dt(r)}));
+const nextI=rows.findIndex(r=>r.d>today);
 document.getElementById('list').innerHTML=rows.map((r,i)=>{
-  const out=r.d<=today,pre=!out&&r.d-today<14*864e5;
-  const st=out?'<span class="pill live">Out now</span>':pre?'<span class="pill live">Pre-order</span>':!i?'<span class="pill live">Next</span>':'<span class="pill">Upcoming</span>';
-  return `<div class="row"><span class="n">${String(i+1).padStart(2,'0')}</span><span class="t${i?' tba':''}">${r.t}</span><span class="a${i?' tba':''}">${r.a}</span><span class="d">${fmt(r.d)}, 2027</span>${st}</div>`}).join('');
+  const out=r.d<=today,pre=!out&&r.p<=today;
+  const st=out?'<span class="pill live">Out now</span>':pre?'<span class="pill live">Pre-order</span>':i===nextI?'<span class="pill live">Next</span>':'<span class="pill">Upcoming</span>';
+  return `<div class="row"><span class="n">${String(i+1).padStart(2,'0')}</span><span class="t">${esc(r.t)}</span><span class="a">Pre-order ${fmt(r.p)}</span><span class="d">${fmt(r.d)}, 2027</span>${st}</div>`}).join('');
 
 /* sleeve */
 {let s='<rect width="400" height="400" fill="#0a0a0a"/>';
