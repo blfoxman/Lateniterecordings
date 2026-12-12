@@ -176,7 +176,7 @@ footer{align-items:center}
 .now{padding-block:clamp(40px,6vw,80px);border-bottom:1px solid var(--line)}
 .nowin{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:32px;align-items:center}
 .now h2{font-size:clamp(36px,4.6vw,64px);margin-top:10px}
-.now iframe{width:100%;height:300px;border:0;filter:grayscale(1) invert(1) contrast(.9);background:#000}
+.now iframe{width:100%;height:340px;border:0;filter:grayscale(1) invert(1) contrast(.9);background:#000}
 @media(max-width:900px){.nowin{grid-template-columns:minmax(0,1fr)}}
 
 button.mix{border:0;color:inherit;font:inherit;text-align:left;cursor:pointer;width:100%}
@@ -245,8 +245,8 @@ button.cv{border:0;padding:0;cursor:pointer;font:inherit;color:inherit;text-alig
 
 <div class="marq" aria-hidden="true"><div id="mq"></div></div>
 <section class="pad now" aria-label="Latest on SoundCloud"><div class="wrap nowin">
-  <div><div class="lbl"><span>Latest on SoundCloud</span></div><h2 class="disp">NOW<br>PLAYING</h2></div>
-  <iframe title="Late Nite Recordings on SoundCloud" loading="lazy" allow="autoplay" src="https://w.soundcloud.com/player/?url=https%3A//soundcloud.com/lateniterec&color=%23111111&auto_play=false&hide_related=true&show_comments=false&show_user=true&show_reposts=false&show_teaser=false&visual=false"></iframe>
+  <div><div class="lbl"><span>Latest release</span></div><h2 class="disp">NOW<br>PLAYING</h2><p id="nowt" style="color:var(--mute);margin:14px 0 0">Sam Hendrix - You</p></div>
+  <iframe title="Late Nite Recordings on SoundCloud" loading="lazy" allow="autoplay" id="nowp" src="https://w.soundcloud.com/player/?url=https%3A//soundcloud.com/lateniterec/sam-hendrix-you-late-nite&color=%23111111&auto_play=false&hide_related=true&show_comments=false&show_user=true&show_reposts=false&show_teaser=false&visual=true"></iframe>
 </div></section>
 
 <section id="releases" class="pad"><div class="wrap">
@@ -453,5 +453,8 @@ const mkAcc=(key,head,bodies)=>{bodies[bodies.length-1].classList.add('last');he
  const ds=document.getElementById('demo');ds.classList.add('acc-sec');mkAcc('demo',ds.querySelector('.dhead'),[ds.querySelector('.dbody')]);}
 document.querySelectorAll('nav ul a,a[href="#demo"],a[href="#releases"]').forEach(a=>a.addEventListener('click',e=>{const k=a.getAttribute('href').slice(1);const map={releases:'releases',artists:'artists',demo:'demo'};if(!map[k])return;e.preventDefault();accs[map[k]](true);
  const el=k==='releases'?document.getElementById('releases').querySelectorAll('.head')[1]:document.getElementById(k);el.scrollIntoView({behavior:'smooth',block:'start'})}));
+
+/* Now Playing: latest release, refreshed daily from SoundCloud */
+fetch('latest.json').then(r=>r.json()).then(l=>{if(!l.url)return;const f=document.getElementById('nowp');const u='https://w.soundcloud.com/player/?url='+encodeURIComponent(l.url)+'&color=%23111111&auto_play=false&hide_related=true&show_comments=false&show_user=true&show_reposts=false&show_teaser=false&visual=true';if(f&&f.src!==u)f.src=u;document.getElementById('nowt').textContent=l.title.replace(/\s*\[Late Nite Recordings\]/i,'')}).catch(()=>{});
 }
 </script>
