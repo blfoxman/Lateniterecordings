@@ -478,8 +478,8 @@ const listen=()=>{if(playing&&an){an.getByteFrequencyData(fd);let a=0,b=0;for(le
 const gl=cv.getContext('webgl',{antialias:false,alpha:false,depth:false,powerPreference:'high-performance'});
 if(gl){
  const VS=`precision highp float;
-attribute vec3 aP;attribute vec3 aD;attribute float aR;
-uniform float uT,uLow,uLvl,uM,uAsp,uS,uPx;uniform vec2 uC,uRot;
+attribute vec3 aP;attribute vec3 aD;attribute vec2 aR;
+uniform float uT,uLow,uLvl,uM,uAsp,uS,uPx,uSh;uniform vec2 uC,uRot,uMs;
 varying float vA;
 vec3 m289(vec3 x){return x-floor(x*(1./289.))*289.;}vec4 m289(vec4 x){return x-floor(x*(1./289.))*289.;}
 vec4 perm(vec4 x){return m289(((x*34.)+1.)*x);}vec4 tis(vec4 r){return 1.79284291400159-.85373472095314*r;}
@@ -496,40 +496,61 @@ float sn(vec3 v){const vec2 C=vec2(1./6.,1./3.);const vec4 D=vec4(0.,.5,1.,2.);
  return 42.*dot(m*m,vec4(dot(p0,x0),dot(p1,x1),dot(p2,x2),dot(p3,x3)));}
 mat3 rY(float a){float c=cos(a),s=sin(a);return mat3(c,0.,-s,0.,1.,0.,s,0.,c);}
 mat3 rX(float a){float c=cos(a),s=sin(a);return mat3(1.,0.,0.,0.,c,s,0.,-s,c);}
+mat3 rZ(float a){float c=cos(a),s=sin(a);return mat3(c,s,0.,-s,c,0.,0.,0.,1.);}
 void main(){
- float n=sn(aP*1.5+vec3(0.,0.,uT*.22)),n2=sn(aP*3.4-vec3(uT*.13));
- float d=.13*n+.04*n2+uLow*(.16*n+.04);
- vec3 s=aP*(1.+d);
- float r=aD.x,th=aD.y+uT*.35/(r+.4);
- vec3 g=vec3(cos(th)*r,aD.z*(1.+uLow*2.),sin(th)*r);
- float m=smoothstep(0.,1.,clamp(uM*1.15-aR*.15,0.,1.));
- vec3 p=mix(s,g,m);
- p=rX(uRot.y+m*.42)*rY(uT*.07+uRot.x)*p;
+ float k=aR.y,rnd=aR.x;vec3 p;float br=1.;
+ /* galaxy target shared by sphere and ring */
+ float gr=aD.x,gth=aD.y+uT*.35/(gr+.4);vec3 g=vec3(cos(gth)*gr,aD.z*(1.+uLow*2.),sin(gth)*gr);
+ float m=smoothstep(0.,1.,clamp(uM*1.15-rnd*.15,0.,1.));
+ float shock=uSh>0.?exp(-uSh*2.6)*sin(uSh*13.)*.45:0.;
+ if(k<.5){ /* sphere shell with a breathing hole */
+  float n=sn(aP*1.5+vec3(0.,0.,uT*.22)),n2=sn(aP*3.4-vec3(uT*.13));
+  float d=.13*n+.04*n2+uLow*(.16*n+.04)+shock*(.6+.4*n);
+  vec3 s=aP*(1.+d);
+  float hole=smoothstep(.55,.2,length(aP.xy))*step(0.,aP.z)*(.25+uLow*.3);s.z-=hole;
+  p=mix(s,g,m);p=rX(uRot.y+m*.42)*rY(uT*.07+uRot.x)*p;br=.7+.3*n;
+ }else if(k<1.5){ /* tilted orbit ring */
+  float a=aP.y+uT*(.25+.25/aP.x)+uLow*.4;vec3 r=vec3(cos(a)*aP.x*(1.+shock*.5),aP.z,sin(a)*aP.x*(1.+shock*.5));
+  r=rZ(.35)*rX(1.15)*r;
+  p=mix(r,g,m);p=rX(uRot.y+m*.42)*rY(uRot.x*.6)*p;br=.55;
+ }else{ /* deep starfield, parallax */
+  p=aP;p.xy+=uRot*vec2(-.9,.6)*(1.+aP.z*.1);p.z-=mod(uT*.15+rnd*12.,12.)-6.;br=.35+.65*abs(sin(uT*(.5+rnd)+rnd*40.));
+ }
  float w=3.4-p.z;vec2 q=p.xy/w*3.4*uS;
- gl_Position=vec4(uC+vec2(q.x/uAsp,q.y),0.,1.);
- gl_PointSize=uPx*(.8+aR*1.1)*(3.4/w)*(1.+uLow*.35);
- vA=(.12+.88*smoothstep(-1.2,1.1,p.z))*(.28+uLvl*.35+uLow*.18)*(.7+.3*n);
+ vec2 sc=uC+vec2(q.x/uAsp,q.y);
+ if(k<1.5){vec2 dv=(sc-uMs)*vec2(uAsp,1.);float dd=length(dv);sc+=normalize(dv+1e-5)/vec2(uAsp,1.)*.09*exp(-dd*dd/.018)*(1.-m*.5);br*=1.+exp(-dd*dd/.02)*1.2;}
+ gl_Position=vec4(sc,0.,1.);
+ gl_PointSize=max(1.,uPx*(.8+rnd*1.1)*(3.4/max(w,.4))*(1.+uLow*.35)*(k>1.5?.8:1.));
+ float depth=k>1.5?1.:(.12+.88*smoothstep(-1.2,1.1,p.z));
+ vA=depth*(.28+uLvl*.35+uLow*.18)*br*(k>1.5?.9:1.);
 }`;
  const FS=`precision mediump float;varying float vA;void main(){float d=length(gl_PointCoord-.5);float a=smoothstep(.5,.05,d)*vA;gl_FragColor=vec4(vec3(1.),a);}`;
- const sh=(t,s)=>{const o=gl.createShader(t);gl.shaderSource(o,s);gl.compileShader(o);return o};
+ const sh=(t,s)=>{const o=gl.createShader(t);gl.shaderSource(o,s);gl.compileShader(o);if(!gl.getShaderParameter(o,gl.COMPILE_STATUS))console.error(gl.getShaderInfoLog(o));return o};
  const pr=gl.createProgram();gl.attachShader(pr,sh(gl.VERTEX_SHADER,VS));gl.attachShader(pr,sh(gl.FRAGMENT_SHADER,FS));gl.linkProgram(pr);gl.useProgram(pr);
- const N=innerWidth<700?22000:60000,P=new Float32Array(N*3),D=new Float32Array(N*3),R=new Float32Array(N),ga=Math.PI*(3-Math.sqrt(5));
- for(let i=0;i<N;i++){const y=1-2*(i+.5)/N,rr=Math.sqrt(1-y*y),a=i*ga;P[i*3]=Math.cos(a)*rr;P[i*3+1]=y;P[i*3+2]=Math.sin(a)*rr;
-  const u=Math.random();D[i*3]=.25+Math.pow(u,.8)*2.1;D[i*3+1]=Math.random()*Math.PI*2;D[i*3+2]=(Math.random()+Math.random()+Math.random()-1.5)*.05*(2.6-D[i*3]);R[i]=Math.random()}
+ const small=innerWidth<700,NS=small?20000:55000,NR=small?5000:14000,NT=small?900:2200,N=NS+NR+NT;
+ const P=new Float32Array(N*3),D=new Float32Array(N*3),R=new Float32Array(N*2),ga=Math.PI*(3-Math.sqrt(5));
+ for(let i=0;i<N;i++){const u=Math.random();D[i*3]=.25+Math.pow(u,.8)*2.1;D[i*3+1]=Math.random()*Math.PI*2;D[i*3+2]=(Math.random()+Math.random()+Math.random()-1.5)*.05*(2.6-D[i*3]);R[i*2]=Math.random();
+  if(i<NS){const y=1-2*(i+.5)/NS,rr=Math.sqrt(1-y*y),a=i*ga;P[i*3]=Math.cos(a)*rr;P[i*3+1]=y;P[i*3+2]=Math.sin(a)*rr;R[i*2+1]=0}
+  else if(i<NS+NR){P[i*3]=1.45+Math.pow(Math.random(),2)*.55;P[i*3+1]=Math.random()*Math.PI*2;P[i*3+2]=(Math.random()-.5)*.03;R[i*2+1]=1}
+  else{P[i*3]=(Math.random()-.5)*14;P[i*3+1]=(Math.random()-.5)*9;P[i*3+2]=-Math.random()*6;R[i*2+1]=2}}
  const buf=(arr,name,sz)=>{const b=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,b);gl.bufferData(gl.ARRAY_BUFFER,arr,gl.STATIC_DRAW);const l=gl.getAttribLocation(pr,name);gl.enableVertexAttribArray(l);gl.vertexAttribPointer(l,sz,gl.FLOAT,false,0,0)};
- buf(P,'aP',3);buf(D,'aD',3);buf(R,'aR',1);
- const U={};['uT','uLow','uLvl','uM','uAsp','uS','uPx','uC','uRot'].forEach(k=>U[k]=gl.getUniformLocation(pr,k));
+ buf(P,'aP',3);buf(D,'aD',3);buf(R,'aR',2);
+ const U={};['uT','uLow','uLvl','uM','uAsp','uS','uPx','uC','uRot','uMs','uSh'].forEach(k=>U[k]=gl.getUniformLocation(pr,k));
  gl.enable(gl.BLEND);gl.blendFunc(gl.SRC_ALPHA,gl.ONE);gl.clearColor(0,0,0,1);
  let dpr=1;const size=()=>{dpr=Math.min(devicePixelRatio||1,2);cv.width=cv.clientWidth*dpr;cv.height=cv.clientHeight*dpr;gl.viewport(0,0,cv.width,cv.height)};
  new ResizeObserver(()=>{size();if(still)frame(0)}).observe(cv);size();
- let morph=0;
- function frame(ts){const t=ts/1000;listen();smx+=(mx-smx)*.05;smy+=(my-smy)*.05;
+ let morph=0,shockAt=-1,tNow=0,pmx=-9,pmy=-9,lastLow=0;
+ const hero=document.querySelector('.hero');
+ hero.addEventListener('pointerdown',e=>{if(!e.target.closest('a,button'))shockAt=tNow});
+ addEventListener('pointermove',e=>{const r=cv.getBoundingClientRect();pmx=(e.clientX-r.left)/r.width*2-1;pmy=1-(e.clientY-r.top)/r.height*2});
+ function frame(ts){const t=ts/1000;tNow=t;listen();smx+=(mx-smx)*.05;smy+=(my-smy)*.05;
+  if(low-lastLow>.18&&t-shockAt>.6)shockAt=t;lastLow=low;   /* big kick = shock pulse */
   const Wc=cv.clientWidth,Hc=cv.clientHeight,wide=Wc>900;
   morph+=(Math.min(1,Math.max(0,scrollY/(Hc*.7)))-morph)*.08;
   gl.clear(gl.COLOR_BUFFER_BIT);
-  gl.uniform1f(U.uT,t);gl.uniform1f(U.uLow,low);gl.uniform1f(U.uLvl,lvl);gl.uniform1f(U.uM,morph);
-  gl.uniform1f(U.uAsp,Wc/Hc);gl.uniform1f(U.uS,wide?.31:Math.min(.3,.5*Wc/Hc));gl.uniform1f(U.uPx,dpr*(wide?1.25:1.1));
-  gl.uniform2f(U.uC,wide?.3-morph*.3:0,(wide?.16:.47)-morph*(wide?.75:.9));gl.uniform2f(U.uRot,(smx-.5)*1.1,(smy-.5)*.7);
+  gl.uniform1f(U.uT,t);gl.uniform1f(U.uLow,low);gl.uniform1f(U.uLvl,lvl);gl.uniform1f(U.uM,morph);gl.uniform1f(U.uSh,shockAt<0?-1:t-shockAt);
+  gl.uniform1f(U.uAsp,Wc/Hc);gl.uniform1f(U.uS,wide?.3:Math.min(.27,.46*Wc/Hc));gl.uniform1f(U.uPx,dpr*(wide?1.25:1.1));
+  gl.uniform2f(U.uC,0,(wide?.2:.42)-morph*(wide?.75:.9));gl.uniform2f(U.uRot,(smx-.5)*1.1,(smy-.5)*.7);gl.uniform2f(U.uMs,pmx,pmy);
   gl.drawArrays(gl.POINTS,0,N);
   if(!still)requestAnimationFrame(frame)}
  still?frame(0):requestAnimationFrame(frame);
